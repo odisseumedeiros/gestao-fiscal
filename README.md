@@ -32,3 +32,4 @@ O token fica salvo apenas no navegador e nunca é enviado para nenhum repositór
 
 - `index.html` — o painel (Chart.js e SheetJS embutidos)
 - `github-sync.js` — sincronização com o GitHub (Contents API)
+- `simples-nacional.js` — motor do Simples Nacional: Anexos I a V (LC 155/2016 até 2026; LC 214/2025 para 2027–2028), RBT12, Fator R, teto de 5% do ISS, comunicação (§ 5º-E) e sublimite
