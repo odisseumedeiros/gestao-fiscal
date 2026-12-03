@@ -1,4 +1,4 @@
-# Gestão Fiscal — Grupo GBS
+# Gestão Fiscal
 
 Painel de acompanhamento fiscal mensal (faturamento, tributos, IRPJ/CSLL, conciliação e reforma tributária), publicado no GitHub Pages e com os dados sincronizados automaticamente num repositório privado.
 
