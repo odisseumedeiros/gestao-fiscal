@@ -758,6 +758,40 @@
   .evol-chip.active{background:var(--primary);color:#fff;border-color:var(--primary);}
 
 
+  /* ===== Filtros do Dashboard (empresas e período) ===== */
+  .fx-drop{position:relative;}
+  .fx-btn{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 12px;border:1px solid var(--line3);border-radius:7px;background:#fff;color:var(--n);font:600 13px Arial,sans-serif;cursor:pointer;white-space:nowrap;max-width:280px;}
+  .fx-btn span{overflow:hidden;text-overflow:ellipsis;}
+  .fx-btn:hover,.fx-btn[aria-expanded="true"]{border-color:var(--n);}
+  .fx-pop{display:none;position:absolute;top:calc(100% + 6px);left:0;z-index:60;background:#fff;border:1px solid var(--line3);border-top:4px solid var(--g);border-radius:9px;box-shadow:0 14px 36px rgba(26,41,73,.22);min-width:270px;padding:10px;}
+  .fx-pop.open{display:block;}
+  .fx-pop-periodo{width:330px;right:0;left:auto;}
+  .fx-opt{display:flex;align-items:center;gap:10px;padding:8px 8px;border-radius:6px;cursor:pointer;font-size:13.5px;color:var(--text);user-select:none;}
+  .fx-opt:hover{background:var(--paper);}
+  .fx-opt input{width:16px;height:16px;accent-color:var(--n);margin:0;cursor:pointer;}
+  .fx-opt .so{margin-left:auto;font-size:11.5px;color:var(--b);opacity:0;font-weight:700;}
+  .fx-opt:hover .so{opacity:1;}
+  .fx-opt.todos{font-weight:700;border-bottom:1px solid var(--line);border-radius:6px 6px 0 0;margin-bottom:4px;padding-bottom:10px;}
+  .fx-opt .tag{font-size:10.5px;color:var(--muted);font-weight:400;}
+  .fx-presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;}
+  .fx-presets button{border:1px solid var(--line3);background:#fff;color:var(--n);border-radius:99px;padding:5px 11px;font:600 12px Arial,sans-serif;cursor:pointer;}
+  .fx-presets button:hover{border-color:var(--n);}
+  .fx-presets button.on{background:var(--n);border-color:var(--n);color:#fff;}
+  .fx-ano{display:flex;align-items:center;justify-content:space-between;margin:2px 0 8px;font-weight:700;color:var(--n);font-size:14px;}
+  .fx-ano button{width:32px;height:32px;border:1px solid var(--line3);border-radius:6px;background:#fff;color:var(--n);cursor:pointer;font-size:16px;line-height:1;}
+  .fx-meses{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;}
+  .fx-meses button{height:36px;border:0;border-radius:6px;background:#fff;color:var(--text);font:13px Arial,sans-serif;cursor:pointer;}
+  .fx-meses button:hover{background:var(--paper);}
+  .fx-meses button.in{background:#EEF2FA;color:var(--n);border-radius:0;}
+  .fx-meses button.ponta{background:var(--n);color:#fff;font-weight:700;border-radius:6px;}
+  .fx-meses button.dados::after{content:'';display:block;width:4px;height:4px;border-radius:50%;background:var(--g);margin:2px auto 0;}
+  .fx-meses button.ponta.dados::after{background:#fff;}
+  .fx-dica{font-size:11.5px;color:var(--muted);margin:8px 2px 0;line-height:1.4;}
+  .fx-rodape{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);}
+  .fx-rodape button{border:0;background:none;color:var(--b);font:700 12.5px Arial,sans-serif;cursor:pointer;padding:4px 2px;}
+  .fx-rodape .fx-ok{background:var(--n);color:#fff;border-radius:6px;padding:7px 14px;}
+  @media(max-width:700px){.fx-pop,.fx-pop-periodo{position:fixed;left:12px!important;right:12px!important;top:auto;bottom:12px;width:auto;}}
+
   /* ===== Simples Nacional ===== */
   .sn-filtros{display:flex;gap:10px;align-items:end;flex-wrap:wrap;}
   .sn-filtros label{font-size:12px;font-weight:700;color:var(--muted);display:flex;flex-direction:column;gap:4px;}
@@ -1182,13 +1216,15 @@
           <p>Visão consolidada da carga tributária e faturamento por competência.</p>
         </div>
         <div class="filter-bar">
-          <label for="dashEmpresaFilter">Empresa</label>
-          <select id="dashEmpresaFilter"></select>
-          <div class="period-filter">
-            <label>Período</label>
-            <input type="month" id="dashPeriodStart" title="Início">
-            <span class="range-label">até</span>
-            <input type="month" id="dashPeriodEnd" title="Fim">
+          <label>Empresas</label>
+          <div class="fx-drop" id="dashEmpresaMs">
+            <button type="button" class="fx-btn" id="dashEmpresaBtn" aria-haspopup="true" aria-expanded="false"><span id="dashEmpresaLabel">Todas as empresas</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
+            <div class="fx-pop" id="dashEmpresaPop" role="dialog" aria-label="Selecionar empresas"></div>
+          </div>
+          <label>Período</label>
+          <div class="fx-drop" id="dashPeriodoDrop">
+            <button type="button" class="fx-btn" id="dashPeriodoBtn" aria-haspopup="true" aria-expanded="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span id="dashPeriodoLabel">Todo o período</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
+            <div class="fx-pop fx-pop-periodo" id="dashPeriodoPop" role="dialog" aria-label="Selecionar período"></div>
           </div>
           <button class="btn btn-primary" id="btnExportRelatorio" style="margin-left:8px;">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
@@ -2949,7 +2985,7 @@ window.addEventListener('error', function(e){
     var total = 0;
     load(LS_LANCAMENTOS).forEach(function(l){
       if(l.competencia !== competencia) return;
-      if(state.empresaFilter !== 'all' && l.empresaId !== state.empresaFilter) return;
+      if(!empFiltroOk(l.empresaId)) return;
       var calc = computeLancamento(l);
       total += state.tributoFilter ? tribValue(calc, state.tributoFilter) : calc.totalTributos;
     });
@@ -2963,7 +2999,7 @@ window.addEventListener('error', function(e){
     var total = 0;
     load(LS_LANCAMENTOS).forEach(function(l){
       if(l.competencia !== competencia) return;
-      if(state.empresaFilter !== 'all' && l.empresaId !== state.empresaFilter) return;
+      if(!empFiltroOk(l.empresaId)) return;
       total += computeLancamento(l).faturamento;
     });
     return total;
@@ -3007,9 +3043,7 @@ window.addEventListener('error', function(e){
   function filteredLancamentos(){
     var lancamentos = load(LS_LANCAMENTOS);
     
-    if(state.empresaFilter !== 'all'){
-      lancamentos = lancamentos.filter(function(l){ return l.empresaId === state.empresaFilter; });
-    }
+    lancamentos = lancamentos.filter(function(l){ return empFiltroOk(l.empresaId); });
     
     if(state.periodStart){
       lancamentos = lancamentos.filter(function(l){ return l.competencia >= state.periodStart; });
@@ -3095,39 +3129,159 @@ window.addEventListener('error', function(e){
     if(btn) btn.click();
   }
 
+  // ===== Filtro de empresas (seleção múltipla) =====
+  // state.empresasSel = null → todas; array de ids → só as marcadas. state.empresaFilter guarda o id
+  // quando há exatamente uma empresa marcada (usado em rótulos e no relatório), senão 'all'.
+  var LS_DASH_EMP = 'gf_dash_empresas', LS_DASH_PER = 'gf_dash_periodo';
+  function empFiltroOk(id){ return !state.empresasSel || state.empresasSel.indexOf(id) >= 0; }
+  function empFiltroRotulo(){
+    var emps = load(LS_EMPRESAS);
+    if(!state.empresasSel) return 'Todas as empresas';
+    if(state.empresasSel.length === 1){ var e = empresaById(state.empresasSel[0]); return e ? e.nome : 'Empresa'; }
+    return state.empresasSel.length + ' de ' + emps.length + ' empresas';
+  }
+  function setEmpresasSel(ids, silencioso){
+    var emps = load(LS_EMPRESAS).map(function(e){ return e.id; });
+    if(ids) ids = ids.filter(function(id){ return emps.indexOf(id) >= 0; });
+    if(!ids || ids.length >= emps.length) ids = null;
+    state.empresasSel = ids;
+    state.empresaFilter = ids && ids.length === 1 ? ids[0] : 'all';
+    try{ if(ids) localStorage.setItem(LS_DASH_EMP, JSON.stringify(ids)); else localStorage.removeItem(LS_DASH_EMP); }catch(e){}
+    $('dashEmpresaLabel').textContent = empFiltroRotulo();
+    if(!silencioso){ state.selectedMonth = null; state.monthPinned = false; renderDashboard(); }
+  }
   function populateEmpresaFilter(){
-    var sel = $('dashEmpresaFilter');
-    var empresas = load(LS_EMPRESAS);
-    var current = sel.value || state.empresaFilter;
-    sel.innerHTML = '<option value="all">Visão Consolidada Geral</option>' +
-      empresas.map(function(e){ return '<option value="' + e.id + '">' + e.nome + '</option>'; }).join('');
-    sel.value = empresas.some(function(e){return e.id===current;}) ? current : 'all';
-    state.empresaFilter = sel.value;
+    if(state.empresasSel === undefined){
+      var salvo = null; try{ salvo = JSON.parse(localStorage.getItem(LS_DASH_EMP)); }catch(e){}
+      state.empresasSel = Array.isArray(salvo) && salvo.length ? salvo : null;
+    }
+    setEmpresasSel(state.empresasSel, true);
+    renderEmpresaPop();
   }
-  
-  function setupPeriodFilters(){
-    var startInput = $('dashPeriodStart');
-    var endInput = $('dashPeriodEnd');
-    
-    if(state.periodStart) startInput.value = state.periodStart;
-    if(state.periodEnd) endInput.value = state.periodEnd;
-    
-    startInput.addEventListener('change', function(){
-      state.periodStart = this.value || null;
-      renderDashboard();
-    });
-    endInput.addEventListener('change', function(){
-      state.periodEnd = this.value || null;
-      renderDashboard();
-    });
+  function renderEmpresaPop(){
+    var emps = load(LS_EMPRESAS), pop = $('dashEmpresaPop');
+    if(!emps.length){ pop.innerHTML = '<div class="fx-dica">Nenhuma empresa cadastrada.</div>'; return; }
+    var todas = !state.empresasSel, n = todas ? emps.length : state.empresasSel.length;
+    pop.innerHTML =
+      '<label class="fx-opt todos"><input type="checkbox" data-fx-todas' + (todas ? ' checked' : '') + '>Selecionar todas <span class="tag">' + n + ' de ' + emps.length + '</span></label>' +
+      emps.map(function(e){
+        return '<label class="fx-opt"><input type="checkbox" data-fx-emp="' + e.id + '"' + (empFiltroOk(e.id) ? ' checked' : '') + '>' +
+          '<span>' + e.nome + (/simples/i.test(e.regime || '') ? ' <span class="tag">Simples</span>' : '') + '</span>' +
+          '<span class="so" data-fx-so="' + e.id + '">somente</span></label>';
+      }).join('');
+    var all = pop.querySelector('[data-fx-todas]');
+    all.indeterminate = !todas && n > 0;
   }
-
-  $('dashEmpresaFilter').addEventListener('change', function(e){
-    state.empresaFilter = e.target.value;
-    state.selectedMonth = null; state.monthPinned = false;
-    renderDashboard();
+  $('dashEmpresaPop').addEventListener('click', function(e){
+    var so = e.target.closest('[data-fx-so]');
+    if(so){ e.preventDefault(); setEmpresasSel([so.dataset.fxSo]); renderEmpresaPop(); }
+  });
+  $('dashEmpresaPop').addEventListener('change', function(e){
+    var t = e.target;
+    if(t.hasAttribute('data-fx-todas')){
+      if(t.checked) setEmpresasSel(null);
+      else { var prim = load(LS_EMPRESAS)[0]; setEmpresasSel(prim ? [prim.id] : null); toast('Mantive uma empresa marcada: o painel precisa de pelo menos uma.'); }
+    } else if(t.hasAttribute('data-fx-emp')){
+      var ids = Array.prototype.map.call($('dashEmpresaPop').querySelectorAll('[data-fx-emp]:checked'), function(x){ return x.dataset.fxEmp; });
+      if(!ids.length){ t.checked = true; toast('Deixe pelo menos uma empresa marcada.'); return; }
+      setEmpresasSel(ids);
+    }
+    renderEmpresaPop();
   });
 
+  // ===== Filtro de período (seletor de meses próprio) =====
+  var MESES_CURTOS = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+  var perUI = { ano: null, ancora: null, hover: null };
+  function compHoje(){ var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); }
+  function periodoRotulo(){
+    var a = state.periodStart, b = state.periodEnd;
+    if(!a && !b) return 'Todo o período';
+    if(a && b && a === b) return monthLabel(a);
+    if(a && b && a.slice(0,4) === b.slice(0,4) && a.slice(5) === '01' && b.slice(5) === '12') return 'Ano de ' + a.slice(0,4);
+    return (a ? monthLabel(a) : 'Início') + ' – ' + (b ? monthLabel(b) : 'hoje');
+  }
+  function setPeriodo(ini, fim, silencioso){
+    if(ini && fim && ini > fim){ var t = ini; ini = fim; fim = t; }
+    state.periodStart = ini || null; state.periodEnd = fim || null;
+    try{ localStorage.setItem(LS_DASH_PER, JSON.stringify([state.periodStart, state.periodEnd])); }catch(e){}
+    $('dashPeriodoLabel').textContent = periodoRotulo();
+    if(!silencioso){ state.selectedMonth = null; state.monthPinned = false; renderDashboard(); }
+  }
+  function mesesComDados(){
+    var m = {}; load(LS_LANCAMENTOS).forEach(function(l){ if(l.competencia && empFiltroOk(l.empresaId)) m[l.competencia] = 1; }); return m;
+  }
+  var PRESETS = [
+    ['Este ano', function(){ var y = new Date().getFullYear(); return [y + '-01', y + '-12']; }],
+    ['Ano passado', function(){ var y = new Date().getFullYear() - 1; return [y + '-01', y + '-12']; }],
+    ['Últimos 12 meses', function(){ var h = compHoje(); return [addMonthsToCompetencia(h, -11), h]; }],
+    ['Últimos 6 meses', function(){ var h = compHoje(); return [addMonthsToCompetencia(h, -5), h]; }],
+    ['Este trimestre', function(){ var d = new Date(), y = d.getFullYear(), q = Math.floor(d.getMonth() / 3); return [y + '-' + String(q * 3 + 1).padStart(2, '0'), y + '-' + String(q * 3 + 3).padStart(2, '0')]; }],
+    ['Mês passado', function(){ var p = addMonthsToCompetencia(compHoje(), -1); return [p, p]; }],
+    ['Tudo', function(){ return [null, null]; }]
+  ];
+  function renderPeriodoPop(){
+    var pop = $('dashPeriodoPop');
+    if(!perUI.ano) perUI.ano = +((state.periodEnd || state.periodStart || compHoje()).slice(0,4));
+    var y = perUI.ano, dados = mesesComDados();
+    var ini = state.periodStart, fim = state.periodEnd;
+    // durante a escolha (1º clique feito), mostra a faixa até o mês sob o mouse
+    if(perUI.ancora){ ini = perUI.ancora; fim = perUI.hover || perUI.ancora; if(ini > fim){ var t = ini; ini = fim; fim = t; } }
+    var html = '<div class="fx-presets">' + PRESETS.map(function(p, k){
+      var v = p[1](), on = !perUI.ancora && v[0] === state.periodStart && v[1] === state.periodEnd;
+      return '<button type="button" data-fx-preset="' + k + '"' + (on ? ' class="on"' : '') + '>' + p[0] + '</button>';
+    }).join('') + '</div>';
+    html += '<div class="fx-ano"><button type="button" data-fx-ano="-1" aria-label="Ano anterior">‹</button><span>' + y + '</span><button type="button" data-fx-ano="1" aria-label="Próximo ano">›</button></div>';
+    html += '<div class="fx-meses">' + MESES_CURTOS.map(function(nm, i){
+      var c = y + '-' + String(i + 1).padStart(2, '0'), cls = [];
+      if(ini && fim && c >= ini && c <= fim) cls.push('in');
+      else if(ini && !fim && c >= ini) cls.push('in');
+      else if(!ini && fim && c <= fim) cls.push('in');
+      if(c === ini || c === fim) cls.push('ponta');
+      if(dados[c]) cls.push('dados');
+      return '<button type="button" data-fx-mes="' + c + '" class="' + cls.join(' ') + '">' + nm + '</button>';
+    }).join('') + '</div>';
+    html += '<div class="fx-dica">' + (perUI.ancora ? 'Agora clique no mês final (pode mudar de ano). Clicar no mesmo mês escolhe só ele.' : 'Clique no mês inicial e depois no final. O ponto laranja indica mês com lançamentos.') + '</div>';
+    html += '<div class="fx-rodape"><button type="button" data-fx-limpar>Todo o período</button><button type="button" class="fx-ok" data-fx-fechar>Fechar</button></div>';
+    pop.innerHTML = html;
+  }
+  $('dashPeriodoPop').addEventListener('click', function(e){
+    e.stopPropagation();
+    var b = e.target.closest('button'); if(!b) return;
+    if(b.hasAttribute('data-fx-preset')){ var v = PRESETS[+b.dataset.fxPreset][1](); perUI.ancora = null; perUI.ano = v[1] ? +v[1].slice(0,4) : null; setPeriodo(v[0], v[1]); renderPeriodoPop(); return; }
+    if(b.hasAttribute('data-fx-ano')){ perUI.ano += +b.dataset.fxAno; renderPeriodoPop(); return; }
+    if(b.hasAttribute('data-fx-limpar')){ perUI.ancora = null; setPeriodo(null, null); renderPeriodoPop(); return; }
+    if(b.hasAttribute('data-fx-fechar')){ fecharPops(); return; }
+    if(b.hasAttribute('data-fx-mes')){
+      var c = b.dataset.fxMes;
+      if(!perUI.ancora){ perUI.ancora = c; perUI.hover = c; renderPeriodoPop(); }
+      else { var a = perUI.ancora; perUI.ancora = null; perUI.hover = null; setPeriodo(a, c); renderPeriodoPop(); }
+    }
+  });
+  $('dashPeriodoPop').addEventListener('mouseover', function(e){
+    var b = e.target.closest('[data-fx-mes]');
+    if(b && perUI.ancora && perUI.hover !== b.dataset.fxMes){ perUI.hover = b.dataset.fxMes; renderPeriodoPop(); }
+  });
+  function setupPeriodFilters(){
+    var salvo = null; try{ salvo = JSON.parse(localStorage.getItem(LS_DASH_PER)); }catch(e){}
+    if(Array.isArray(salvo) && !state.periodStart && !state.periodEnd) setPeriodo(salvo[0], salvo[1], true);
+    else setPeriodo(state.periodStart, state.periodEnd, true);
+  }
+
+  // abrir/fechar
+  function fecharPops(){
+    perUI.ancora = null; perUI.hover = null;
+    ['dashEmpresa','dashPeriodo'].forEach(function(k){ $(k + 'Pop').classList.remove('open'); $(k + 'Btn').setAttribute('aria-expanded', 'false'); });
+  }
+  function togglePop(k, render){
+    var pop = $(k + 'Pop'), aberto = pop.classList.contains('open');
+    fecharPops();
+    if(!aberto){ render(); pop.classList.add('open'); $(k + 'Btn').setAttribute('aria-expanded', 'true'); }
+  }
+  $('dashEmpresaBtn').addEventListener('click', function(e){ e.stopPropagation(); togglePop('dashEmpresa', renderEmpresaPop); });
+  $('dashPeriodoBtn').addEventListener('click', function(e){ e.stopPropagation(); perUI.ano = null; togglePop('dashPeriodo', renderPeriodoPop); });
+  $('dashEmpresaPop').addEventListener('click', function(e){ e.stopPropagation(); });
+  document.addEventListener('click', function(e){ if(!e.target.closest('.fx-drop')) fecharPops(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') fecharPops(); });
 
   $('mainChartMonthChip').addEventListener('click', function(){ limparMesFixado(); });
 
@@ -3490,7 +3644,7 @@ window.addEventListener('error', function(e){
     var fat = 0, trib = 0, algum = false;
     load(LS_LANCAMENTOS).forEach(function(l){
       if(l.competencia !== comp) return;
-      if(state.empresaFilter !== 'all' && l.empresaId !== state.empresaFilter) return;
+      if(!empFiltroOk(l.empresaId)) return;
       algum = true;
       var c = computeLancamento(l);
       fat += (+c.faturamento || 0);
@@ -3693,7 +3847,7 @@ window.addEventListener('error', function(e){
     state.currentEvolTipo = tipoCard;
     if(!state.evolView[tipoCard]) state.evolView[tipoCard] = 'historico';
 
-    var empNome = state.empresaFilter === 'all' ? 'Todas as empresas' : ((empresaById(state.empresaFilter) || {}).nome || 'Empresa');
+    var empNome = empFiltroRotulo();
     $('evolTitle').textContent = cfg.titulo;
     $('evolSub').textContent = empNome + ' · ' + cfg.metrica;
     $('evolModal').classList.add('show');
@@ -3781,14 +3935,14 @@ window.addEventListener('error', function(e){
   function lancamentosDoMesFixado(){
     if(!state.monthPinned || !state.selectedMonth) return null;
     var all = load(LS_LANCAMENTOS);
-    if(state.empresaFilter !== 'all') all = all.filter(function(l){ return l.empresaId === state.empresaFilter; });
+    all = all.filter(function(l){ return empFiltroOk(l.empresaId); });
     return all.filter(function(l){ return l.competencia === state.selectedMonth; });
   }
   function aggComMesSelecionado(lancamentos){
     var agg = monthlyAggregates(lancamentos);
     if(state.selectedMonth && !agg.map[state.selectedMonth]){
       var all = load(LS_LANCAMENTOS);
-      if(state.empresaFilter !== 'all') all = all.filter(function(l){ return l.empresaId === state.empresaFilter; });
+      all = all.filter(function(l){ return empFiltroOk(l.empresaId); });
       var ext = monthlyAggregates(all);
       if(ext.map[state.selectedMonth]) return ext;
     }
@@ -3811,7 +3965,7 @@ window.addEventListener('error', function(e){
   function selecionarMesPainel(comp){
     if(state.monthPinned && state.selectedMonth === comp){ limparMesFixado(); return; }
     var all = load(LS_LANCAMENTOS);
-    if(state.empresaFilter !== 'all') all = all.filter(function(l){ return l.empresaId === state.empresaFilter; });
+    all = all.filter(function(l){ return empFiltroOk(l.empresaId); });
     if(!all.some(function(l){ return l.competencia === comp; })){
       toast('Sem lançamentos em ' + monthLabel(comp) + '.');
       return;
@@ -3867,7 +4021,7 @@ window.addEventListener('error', function(e){
   function anosDisponiveisParaComparativo(){
     var anos = {};
     load(LS_LANCAMENTOS).forEach(function(l){
-      if(state.empresaFilter !== 'all' && l.empresaId !== state.empresaFilter) return;
+      if(!empFiltroOk(l.empresaId)) return;
       var ano = (l.competencia || '').split('-')[0];
       if(ano) anos[ano] = true;
     });
@@ -5109,6 +5263,7 @@ window.addEventListener('error', function(e){
     // Lançamentos do período selecionado no Dashboard, SEM aplicar o filtro de empresa
     // (a empresa passa a ser filtrável dentro do próprio relatório exportado).
     var lancamentosPeriodo = load(LS_LANCAMENTOS).filter(function(l){
+      if(!empFiltroOk(l.empresaId)) return false;
       if(state.periodStart && l.competencia < state.periodStart) return false;
       if(state.periodEnd && l.competencia > state.periodEnd) return false;
       return true;
@@ -5128,7 +5283,7 @@ window.addEventListener('error', function(e){
       var anteriorFim = addMonthsToCompetencia(state.periodStart, -1);
       var anteriorInicio = addMonthsToCompetencia(state.periodStart, -duracaoMesesPeriodo);
       lancamentosAnteriorGeral = load(LS_LANCAMENTOS).filter(function(l){
-        return l.competencia >= anteriorInicio && l.competencia <= anteriorFim;
+        return empFiltroOk(l.empresaId) && l.competencia >= anteriorInicio && l.competencia <= anteriorFim;
       });
     }
 
@@ -5433,7 +5588,7 @@ window.addEventListener('error', function(e){
       reportData[e.id] = buildReportDataset(lancamentosPeriodo.filter(function(l){ return l.empresaId === e.id; }), e.nome, lancamentosAnteriorGeral.filter(function(l){ return l.empresaId === e.id; }), todosLancamentosGeral.filter(function(l){ return l.empresaId === e.id; }));
     });
 
-    var opcoesEmpresa = [{ id: 'all', nome: 'Todas as Empresas' }].concat(empresasNoEscopo);
+    var opcoesEmpresa = [{ id: 'all', nome: state.empresasSel ? 'Empresas selecionadas (' + state.empresasSel.length + ')' : 'Todas as Empresas' }].concat(empresasNoEscopo);
     var initialKey = (state.empresaFilter !== 'all' && reportData[state.empresaFilter]) ? state.empresaFilter : 'all';
 
     // ---- Montagem do HTML (mesma paleta/estrutura visual do Dashboard) ----
@@ -7540,6 +7695,8 @@ window.addEventListener('error', function(e){
     state.reg = { empresa:'all', servico:'all', status:'all', competencia:'', sortKey:'competencia', sortDir:'desc' };
     state.periodStart = null;
     state.periodEnd = null;
+    state.empresasSel = null;
+    try{ localStorage.removeItem('gf_dash_empresas'); localStorage.removeItem('gf_dash_periodo'); }catch(e){}
     state.importRows = [];
 
     resetLancamentoForm();
@@ -7550,8 +7707,8 @@ window.addEventListener('error', function(e){
     $('regServicoFilter').value = 'all';
     $('regStatusFilter').value = 'all';
     $('regCompetenciaFilter').value = '';
-    $('dashPeriodStart').value = '';
-    $('dashPeriodEnd').value = '';
+    $('dashPeriodoLabel').textContent = 'Todo o período';
+    $('dashEmpresaLabel').textContent = 'Todas as empresas';
 
     renderDashboard();
     renderLancamentosView();
