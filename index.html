@@ -935,6 +935,10 @@
               <label class="field-label">ISS Efetivamente Pago (R$)</label>
               <input type="number" step="0.01" min="0" id="editIssPago" placeholder="0,00">
             </div>
+            <div class="sn-edit-campo">
+              <label class="field-label">Folha de salários do mês (R$) <span style="font-weight:400;color:var(--muted);">para o Fator R</span></label>
+              <input type="number" step="0.01" min="0" id="editFolha" placeholder="salários + pró-labore + FGTS + CPP">
+            </div>
           </div>
 
           <div class="preview-panel">
@@ -961,6 +965,16 @@
               <div class="preview-row"><span class="lab">CBS a Pagar</span><span class="val" id="editPrevCbs">0,00</span></div>
               <div class="preview-row" id="editPrevTesteRow" style="display:none;"><span class="lab" style="font-size:11px;color:var(--muted);">IBS+CBS teste (compensável, não soma)</span><span class="val" id="editPrevTeste" style="font-size:12px;color:var(--muted);">0,00</span></div>
               <div class="preview-row total"><span class="lab">Total de Tributos</span><span class="val" id="editPrevTotal">0,00</span></div>
+            </div>
+            <div class="preview-grid" id="editPrevSimples" style="display:none;">
+              <div class="preview-row"><span class="lab">Anexo · faixa</span><span class="val" id="editSnAnexo" style="font-size:12px;">—</span></div>
+              <div class="preview-row"><span class="lab">RBT12</span><span class="val" id="editSnRbt12">0,00</span></div>
+              <div class="preview-row"><span class="lab">Fator R</span><span class="val" id="editSnFatorR">—</span></div>
+              <div class="preview-row"><span class="lab">Alíquota efetiva</span><span class="val" id="editSnAliq">0,00%</span></div>
+              <div class="preview-row"><span class="lab">DAS a Pagar</span><span class="val" id="editSnDas">0,00</span></div>
+              <div class="preview-row"><span class="lab">FUST + FUNTTEL (fora do DAS)</span><span class="val" id="editSnFust">0,00</span></div>
+              <div class="preview-row"><span class="lab">ICMS + ISS fora do DAS (sublimite)</span><span class="val" id="editSnFora">0,00</span></div>
+              <div class="preview-row total"><span class="lab">Total de Tributos</span><span class="val" id="editSnTotal">0,00</span></div>
             </div>
           </div>
 
@@ -1362,6 +1376,10 @@
               <label class="field-label">ISS Efetivamente Pago (R$)</label>
               <input type="number" step="0.01" min="0" id="lncIssPago" placeholder="0,00">
             </div>
+            <div class="sn-lnc-campo">
+              <label class="field-label">Folha de salários do mês (R$) <span style="font-weight:400;color:var(--muted);">para o Fator R</span></label>
+              <input type="number" step="0.01" min="0" id="lncFolha" placeholder="salários + pró-labore + FGTS + CPP">
+            </div>
           </div>
 
           <div class="preview-panel">
@@ -1388,6 +1406,16 @@
               <div class="preview-row"><span class="lab">CBS a Pagar</span><span class="val" id="prevCbs">0,00</span></div>
               <div class="preview-row" id="prevTesteRow" style="display:none;"><span class="lab" style="font-size:11px;color:var(--muted);">IBS+CBS teste (compensável, não soma)</span><span class="val" id="prevTeste" style="font-size:12px;color:var(--muted);">0,00</span></div>
               <div class="preview-row total"><span class="lab">Total de Tributos</span><span class="val" id="prevTotal">0,00</span></div>
+            </div>
+            <div class="preview-grid" id="lncPrevSimples" style="display:none;">
+              <div class="preview-row"><span class="lab">Anexo · faixa</span><span class="val" id="lncSnAnexo" style="font-size:12px;">—</span></div>
+              <div class="preview-row"><span class="lab">RBT12</span><span class="val" id="lncSnRbt12">0,00</span></div>
+              <div class="preview-row"><span class="lab">Fator R</span><span class="val" id="lncSnFatorR">—</span></div>
+              <div class="preview-row"><span class="lab">Alíquota efetiva</span><span class="val" id="lncSnAliq">0,00%</span></div>
+              <div class="preview-row"><span class="lab">DAS a Pagar</span><span class="val" id="lncSnDas">0,00</span></div>
+              <div class="preview-row"><span class="lab">FUST + FUNTTEL (fora do DAS)</span><span class="val" id="lncSnFust">0,00</span></div>
+              <div class="preview-row"><span class="lab">ICMS + ISS fora do DAS (sublimite)</span><span class="val" id="lncSnFora">0,00</span></div>
+              <div class="preview-row total"><span class="lab">Total de Tributos</span><span class="val" id="lncSnTotal">0,00</span></div>
             </div>
           </div>
 
@@ -1620,6 +1648,23 @@
                 <option value="Lucro Real">Lucro Real</option>
               </select>
             </div>
+            <div class="sn-emp-campo">
+              <label class="field-label">Anexo do Simples Nacional</label>
+              <select id="empAnexoSimples">
+                <option value="I">Anexo I — Comércio</option>
+                <option value="II">Anexo II — Indústria</option>
+                <option value="III">Anexo III — Serviços</option>
+                <option value="III_COM">Anexo III — Comunicação (SCM/telecom: ICMS no lugar do ISS)</option>
+                <option value="IV">Anexo IV — Serviços (CPP fora do DAS)</option>
+                <option value="V">Anexo V — Serviços</option>
+                <option value="FATOR_R">Fator R — Anexo III ou V conforme a folha</option>
+                <option value="POR_SERVICO">Definido por serviço (mais de uma atividade)</option>
+              </select>
+            </div>
+            <div class="sn-emp-campo">
+              <label class="field-label">Início de atividade <span style="font-weight:400;color:var(--muted);">só se tiver menos de 12 meses</span></label>
+              <input type="month" id="empInicioAtividade">
+            </div>
           </div>
           <div class="form-actions">
             <button type="submit" class="btn btn-primary">Salvar Empresa</button>
@@ -1717,7 +1762,7 @@
           </p>
           <div class="form-grid" style="margin-top:-4px;">
             <div class="full">
-              <label class="field-label">Anexo do Simples Nacional <span style="font-weight:400;color:var(--muted);">usado só quando a empresa do lançamento é do Simples</span></label>
+              <label class="field-label">Anexo do Simples Nacional <span style="font-weight:400;color:var(--muted);">usado só para empresa do Simples marcada como "Definido por serviço"</span></label>
               <select id="svcAnexoSimples">
                 <option value="">Não definido (usa Anexo III)</option>
                 <option value="I">Anexo I — Comércio</option>
@@ -1921,7 +1966,7 @@
       <div class="topbar">
         <div>
           <h1>Simples Nacional</h1>
-          <p>Apuração do DAS pelos Anexos da LC 123/2006: RBT12, faixa, alíquota efetiva, Fator R e repartição dos tributos.</p>
+          <p>Conferência do DAS calculado a partir dos lançamentos: RBT12, faixa, alíquota efetiva, Fator R e repartição dos tributos (LC 123/2006). O anexo vem do cadastro da empresa.</p>
         </div>
         <div class="sn-filtros">
           <label>Empresa<select id="snEmpresa"></select></label>
@@ -2491,6 +2536,7 @@ window.addEventListener('error', function(e){
   //   folha:{'AAAA-MM': valor}, receitaHist:{'AAAA-MM': valor} } }
   // ============================================================
   var snCache = null;
+  var SN_ANEXO_CURTO = { I:'Anexo I', II:'Anexo II', III:'Anexo III', III_COM:'Anexo III (comunicação)', IV:'Anexo IV', V:'Anexo V', FATOR_R:'Fator R' };
   function isSimples(empresa){
     return !!empresa && /simples/i.test(String(empresa.regime || ''));
   }
@@ -2509,13 +2555,18 @@ window.addEventListener('error', function(e){
   }
   function snBase(){
     if(snCache) return snCache;
-    var rec = {};
+    var rec = {}, fol = {}, emps = {};
     load(LS_LANCAMENTOS).forEach(function(l){
       if(l.tipoLancamento === 'manual' || !l.competencia) return;
       if(!rec[l.empresaId]) rec[l.empresaId] = {};
       rec[l.empresaId][l.competencia] = (rec[l.empresaId][l.competencia] || 0) + (+l.faturamento || 0);
+      if(+l.folhaSalarios > 0){
+        if(!fol[l.empresaId]) fol[l.empresaId] = {};
+        fol[l.empresaId][l.competencia] = (fol[l.empresaId][l.competencia] || 0) + (+l.folhaSalarios);
+      }
     });
-    snCache = { rec: rec, cfg: loadSimplesCfg(), ctx: {} };
+    load(LS_EMPRESAS).forEach(function(e){ emps[e.id] = e; });
+    snCache = { rec: rec, fol: fol, emps: emps, cfg: loadSimplesCfg(), ctx: {} };
     return snCache;
   }
   // Receita do mês usada no RBT12: lançamentos do sistema; se não houver, a receita informada no histórico.
@@ -2525,8 +2576,11 @@ window.addEventListener('error', function(e){
     var h = ((B.cfg[empresaId] || {}).receitaHist || {})[comp];
     return +h || 0;
   }
+  // Folha do mês: a informada nos lançamentos; se não houver, a do histórico (aba Simples Nacional).
   function snFolhaMes(empresaId, comp){
-    var f = ((snBase().cfg[empresaId] || {}).folha || {})[comp];
+    var B = snBase(), fl = (B.fol[empresaId] || {})[comp] || 0;
+    if(fl > 0) return fl;
+    var f = ((B.cfg[empresaId] || {}).folha || {})[comp];
     return +f || 0;
   }
   // RBT12 = receita dos 12 meses anteriores ao período de apuração. No início de atividade,
@@ -2535,7 +2589,7 @@ window.addEventListener('error', function(e){
   function simplesContexto(empresaId, comp){
     var B = snBase(), key = empresaId + '|' + comp;
     if(B.ctx[key]) return B.ctx[key];
-    var cfg = B.cfg[empresaId] || {}, inicio = cfg.inicioAtividade || '';
+    var cfg = B.cfg[empresaId] || {}, inicio = (B.emps[empresaId] || {}).inicioAtividade || cfg.inicioAtividade || '';
     var meses = []; for(var i = 12; i >= 1; i--) meses.push(snAddMes(comp, -i));
     var mesesAtiv = null;
     if(inicio && inicio <= comp){
@@ -2575,11 +2629,13 @@ window.addEventListener('error', function(e){
     if(!isSimples(emp) || !window.SimplesNacional) return c;
     var svc = servicoById(l.servicoId) || {};
     var ctx = simplesContexto(l.empresaId, l.competencia || '');
-    var sn = SimplesNacional.calcular({ anexo: svc.anexoSimples || 'III', rbt12: ctx.rbt12, folha12: ctx.fs12, ano: c.anoCompetencia });
+    var anexoEmp = emp.anexoSimples && emp.anexoSimples !== 'POR_SERVICO' ? emp.anexoSimples : '';
+    var anexo = anexoEmp || svc.anexoSimples || 'III';
+    var sn = SimplesNacional.calcular({ anexo: anexo, rbt12: ctx.rbt12, folha12: ctx.fs12, ano: c.anoCompetencia });
     var fat = c.faturamento;
     c.simples = sn;
     c.simplesCtx = ctx;
-    c.simplesAnexoPadrao = !svc.anexoSimples;
+    c.simplesAnexoPadrao = !anexoEmp && !svc.anexoSimples;
     c.dasAPagar = fat * sn.aliqDas / 100;
     c.dasPorTributo = {};
     Object.keys(sn.percentuais).forEach(function(k){ c.dasPorTributo[k] = fat * sn.percentuais[k] / 100; });
@@ -2592,6 +2648,14 @@ window.addEventListener('error', function(e){
     // ICMS/ISS só ficam fora do DAS acima do sublimite (RBT12 > R$ 3,6 mi)
     if(sn.foraDoDas.indexOf('ICMS') < 0){ c.icmsAPagar = 0; c.icmsCalculado = 0; c.diferencaIcms = 0; c.conciliado = true; }
     if(sn.foraDoDas.indexOf('ISS') < 0){ c.issAPagar = 0; c.issAPagarApurado = 0; c.diferencaIss = 0; c.conciliadoIss = true; }
+    // FUST/FUNTTEL: receita bruta menos ICMS, PIS/COFINS (e CBS/IBS) — no Simples, as parcelas desses
+    // tributos contidas no DAS, mais o ICMS apurado fora do DAS quando houver sublimite.
+    var dedFust = c.icmsAPagar;
+    ['ICMS','PIS','COFINS','CBS','IBS'].forEach(function(k){ dedFust += c.dasPorTributo[k] || 0; });
+    c.baseFustFunttel = Math.max(0, fat - dedFust);
+    c.fustAPagar = c.baseFustFunttel * (+svc.fust || 0) / 100;
+    c.funttelAPagar = c.baseFustFunttel * (+svc.funttel || 0) / 100;
+    c.basePisCofins = 0;
     c.totalTributos = c.icmsAPagar + c.issAPagar + c.fustAPagar + c.funttelAPagar + c.dasAPagar;
     return c;
   }
@@ -5801,6 +5865,7 @@ window.addEventListener('error', function(e){
       $('editCiap').value = l.ciap || 0;
       $('editCreditoAnterior').value = l.creditoAnterior || 0;
       $('editIssPago').value = l.issPago || 0;
+      $('editFolha').value = l.folhaSalarios || '';
       
       $('editCompetencia').disabled = true;
       $('editEmpresa').disabled = true;
@@ -5818,6 +5883,7 @@ window.addEventListener('error', function(e){
       $('editCiap').value = 0;
       $('editCreditoAnterior').value = 0;
       $('editIssPago').value = '';
+      $('editFolha').value = '';
       $('editCompetencia').disabled = false;
       $('editEmpresa').disabled = false;
       $('editServico').disabled = false;
@@ -5829,6 +5895,8 @@ window.addEventListener('error', function(e){
 
   function updateEditPreview(){
     var vals = {
+      empresaId: $('editEmpresa').value,
+      folhaSalarios: parseFloat($('editFolha').value) || 0,
       servicoId: $('editServico').value,
       competencia: $('editCompetencia').value,
       faturamento: parseFloat($('editFaturamento').value) || 0,
@@ -5867,9 +5935,40 @@ window.addEventListener('error', function(e){
     $('editPrevTesteRow').style.display = testeTotal > 0 ? '' : 'none';
     $('editPrevTeste').textContent = fmt(testeTotal);
     $('editPrevTotal').textContent = fmt(calc.totalTributos);
+    snFormModo('edit', calc);
   }
 
-  ['editServico','editCompetencia','editFaturamento','editIcmsErp','editCreditoIcms','editCiap','editCreditoAnterior','editIssPago'].forEach(function(id){
+  // Formulários de lançamento: empresa do Simples mostra a folha do mês e a prévia do DAS,
+  // e esconde os campos de ICMS/ISS (que só voltam se o RBT12 passar do sublimite).
+  var SN_CAMPOS_ICMS = {
+    lnc: ['lncIcmsCalc','lncIcmsErp','lncCreditoIcms','lncCiap','lncCreditoAnterior','lncIssPago'],
+    edit: ['editIcmsCalc','editIcmsErp','editCreditoIcms','editCiap','editCreditoAnterior','editIssPago']
+  };
+  function snFormModo(prefix, calc){
+    var sn = calc && calc.simples, fora = sn && sn.foraDoDas.indexOf('ICMS') >= 0;
+    SN_CAMPOS_ICMS[prefix].forEach(function(id){
+      var el = $(id); if(!el) return;
+      var box = el.closest('div'); if(box) box.style.display = (sn && !fora) ? 'none' : '';
+      if(/IcmsErp$/.test(id)) el.required = !(sn && !fora);
+    });
+    var form = prefix === 'lnc' ? $('formLancamento') : $('formEditLancamento');
+    form.querySelectorAll('.sn-' + prefix + '-campo').forEach(function(d){ d.style.display = sn ? '' : 'none'; });
+    var grids = form.querySelectorAll('.preview-panel .preview-grid');
+    grids[0].style.display = sn ? 'none' : '';
+    $(prefix + 'PrevSimples').style.display = sn ? '' : 'none';
+    if(!sn) return;
+    var ctx = calc.simplesCtx || {};
+    $(prefix + 'SnAnexo').textContent = (SN_ANEXO_CURTO[sn.anexoEfetivo] || sn.anexoEfetivo) + ' · ' + sn.faixa + 'ª faixa';
+    $(prefix + 'SnRbt12').textContent = fmt(ctx.rbt12);
+    $(prefix + 'SnFatorR').textContent = (ctx.fatorR === null || ctx.fatorR === undefined) ? '—' : fmtPct(ctx.fatorR * 100);
+    $(prefix + 'SnAliq').textContent = fmtPct(sn.aliqDas);
+    $(prefix + 'SnDas').textContent = fmt(calc.dasAPagar);
+    $(prefix + 'SnFust').textContent = fmt((calc.fustAPagar || 0) + (calc.funttelAPagar || 0));
+    $(prefix + 'SnFora').textContent = fmt((calc.icmsAPagar || 0) + (calc.issAPagar || 0));
+    $(prefix + 'SnTotal').textContent = fmt(calc.totalTributos);
+  }
+
+  ['editEmpresa','editFolha','editServico','editCompetencia','editFaturamento','editIcmsErp','editCreditoIcms','editCiap','editCreditoAnterior','editIssPago'].forEach(function(id){
     var el = $(id);
     if(el){
       el.addEventListener('input', updateEditPreview);
@@ -5905,7 +6004,8 @@ window.addEventListener('error', function(e){
       creditoIcms: parseFloat($('editCreditoIcms').value) || 0,
       ciap: parseFloat($('editCiap').value) || 0,
       creditoAnterior: parseFloat($('editCreditoAnterior').value) || 0,
-      issPago: parseFloat($('editIssPago').value) || 0
+      issPago: parseFloat($('editIssPago').value) || 0,
+      folhaSalarios: parseFloat($('editFolha').value) || 0
     };
     
     if(!rec.empresaId || !rec.servicoId || !rec.competencia){
@@ -5967,6 +6067,8 @@ window.addEventListener('error', function(e){
   // ============================================================
   function currentLncFormValues(){
     return {
+      empresaId: $('lncEmpresa').value,
+      folhaSalarios: parseFloat($('lncFolha').value) || 0,
       servicoId: $('lncServico').value,
       competencia: $('lncCompetencia').value,
       faturamento: parseFloat($('lncFaturamento').value) || 0,
@@ -6009,8 +6111,9 @@ window.addEventListener('error', function(e){
     $('prevTesteRow').style.display = testeTotalLnc > 0 ? '' : 'none';
     $('prevTeste').textContent = fmt(testeTotalLnc);
     $('prevTotal').textContent = fmt(calc.totalTributos);
+    snFormModo('lnc', calc);
   }
-  ['lncServico','lncCompetencia','lncFaturamento','lncIcmsErp','lncCreditoIcms','lncCiap','lncCreditoAnterior','lncIssPago'].forEach(function(id){
+  ['lncEmpresa','lncFolha','lncServico','lncCompetencia','lncFaturamento','lncIcmsErp','lncCreditoIcms','lncCiap','lncCreditoAnterior','lncIssPago'].forEach(function(id){
     var el = $(id);
     if(el){
       el.addEventListener('input', updateLncPreview);
@@ -6030,7 +6133,8 @@ window.addEventListener('error', function(e){
       creditoIcms: parseFloat($('lncCreditoIcms').value) || 0,
       ciap: parseFloat($('lncCiap').value) || 0,
       creditoAnterior: parseFloat($('lncCreditoAnterior').value) || 0,
-      issPago: parseFloat($('lncIssPago').value) || 0
+      issPago: parseFloat($('lncIssPago').value) || 0,
+      folhaSalarios: parseFloat($('lncFolha').value) || 0
     };
     if(!rec.empresaId || !rec.servicoId || !rec.competencia){
       toast('Preencha empresa, serviço e competência.');
@@ -6317,7 +6421,7 @@ window.addEventListener('error', function(e){
     }
     tbody.innerHTML = empresas.map(function(e){
       return '<tr>' +
-        '<td>' + e.nome + '</td><td>' + e.cnpj + '</td><td>' + e.regime + '</td>' +
+        '<td>' + e.nome + '</td><td>' + e.cnpj + '</td><td>' + e.regime + (isSimples(e) ? ' <span class="sn-pill">' + (SN_ANEXO_CURTO[e.anexoSimples] || (e.anexoSimples === 'POR_SERVICO' ? 'Anexo por serviço' : 'Anexo III')) + '</span>' : '') + '</td>' +
         '<td class="row-actions">' +
           '<button class="btn btn-sm" data-edit-emp="' + e.id + '" type="button">Editar</button>' +
           '<button class="btn btn-sm btn-danger" data-del-emp="' + e.id + '" type="button">Excluir</button>' +
@@ -6339,6 +6443,9 @@ window.addEventListener('error', function(e){
     $('empNome').value = e.nome;
     $('empCnpj').value = e.cnpj;
     $('empRegime').value = e.regime;
+    $('empAnexoSimples').value = e.anexoSimples || 'III';
+    $('empInicioAtividade').value = e.inicioAtividade || '';
+    snToggleEmpresaCampos();
     $('empFormTitle').textContent = 'Editar Empresa';
     $('empFormTitle2').textContent = 'Editar Empresa';
     $('btnCancelEditEmp').style.display = 'inline-flex';
@@ -6349,6 +6456,7 @@ window.addEventListener('error', function(e){
     state.editingEmpId = null;
     $('formEmpresa').reset();
     $('empId').value = '';
+    snToggleEmpresaCampos();
     $('empFormTitle').textContent = 'Nova Empresa';
     $('empFormTitle2').textContent = 'Cadastro de Empresas';
     $('btnCancelEditEmp').style.display = 'none';
@@ -6370,6 +6478,10 @@ window.addEventListener('error', function(e){
       cnpj: $('empCnpj').value.trim(),
       regime: $('empRegime').value
     };
+    if(/simples/i.test(rec.regime)){
+      rec.anexoSimples = $('empAnexoSimples').value || 'III';
+      rec.inicioAtividade = $('empInicioAtividade').value || '';
+    }
     if(!rec.nome || !rec.cnpj) { toast('Preencha todos os campos.'); return; }
     var all = load(LS_EMPRESAS);
     if(state.editingEmpId){
@@ -6380,9 +6492,16 @@ window.addEventListener('error', function(e){
       toast('Empresa cadastrada.');
     }
     save(LS_EMPRESAS, all);
+    snCache = null;
     resetEmpresaForm();
     renderEmpresas();
   });
+  function snToggleEmpresaCampos(){
+    var on = /simples/i.test($('empRegime').value || '');
+    document.querySelectorAll('.sn-emp-campo').forEach(function(d){ d.style.display = on ? '' : 'none'; });
+  }
+  $('empRegime').addEventListener('change', snToggleEmpresaCampos);
+  snToggleEmpresaCampos();
 
   // ============================================================
   // SERVIÇOS
@@ -7050,7 +7169,6 @@ window.addEventListener('error', function(e){
   var snState = { empresa: '', comp: '', tabAnexo: null, tabAno: null };
   var SN_LABEL = { IRPJ:'IRPJ', CSLL:'CSLL', COFINS:'COFINS', PIS:'PIS/Pasep', CBS:'CBS', CPP:'CPP (INSS patronal)', IPI:'IPI', ICMS:'ICMS', ISS:'ISS', IBS:'IBS' };
   var SN_COR = { IRPJ:'#3D5A8A', CSLL:'#8A93A6', COFINS:'#8FA1C9', PIS:'#1A2949', CBS:'#6E86B8', CPP:'#E8681E', IPI:'#5D667A', ICMS:'#B4500F', ISS:'#002884', IBS:'#F2B48A' };
-  var SN_ANEXO_CURTO = { I:'Anexo I', II:'Anexo II', III:'Anexo III', III_COM:'Anexo III (comunicação)', IV:'Anexo IV', V:'Anexo V', FATOR_R:'Fator R' };
   function snEsc(t){ return String(t == null ? '' : t).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function snCompAtual(){
     var d = new Date(); d.setMonth(d.getMonth() - 1);
@@ -7079,7 +7197,7 @@ window.addEventListener('error', function(e){
         ultimo = c;
         Object.keys(c.dasPorTributo || {}).forEach(function(k){ porTrib[k] = (porTrib[k] || 0) + (c.dasAPagar ? c.dasPorTributo[k] : 0); });
         c.simples.avisos.forEach(function(a){ avisos[a] = 'warn'; });
-        if(c.simplesAnexoPadrao) avisos['O serviço "' + c.servicoDescricao + '" não tem anexo definido; foi usado o Anexo III. Ajuste em Serviços/Produtos.'] = 'warn';
+        if(c.simplesAnexoPadrao) avisos['Anexo não definido para "' + c.servicoDescricao + '": foi usado o Anexo III. Defina o anexo no cadastro da empresa (ou no serviço, se a empresa estiver como "Definido por serviço").'] = 'warn';
       }
       linhas.push({ svc: c.servicoDescricao, fat: c.faturamento, sn: c.simples, das: c.dasAPagar || 0, subst: (c.substituidos || []).indexOf('DAS') >= 0 });
     });
@@ -7171,18 +7289,19 @@ window.addEventListener('error', function(e){
     // Histórico e folha
     var cfgAll = loadSimplesCfg(), cfg = cfgAll[empId] || {}, B = snBase();
     var mesesHist = []; for(var j = 12; j >= 0; j--) mesesHist.push(snAddMes(comp, -j));
-    html += '<div class="panel" style="margin-bottom:16px;"><div class="panel-head"><h3>Base do RBT12 e do Fator R</h3></div>' +
+    html += '<div class="panel" style="margin-bottom:16px;"><div class="panel-head"><h3>Base do RBT12 e do Fator R (conferência)</h3></div>' +
       '<p style="font-size:12.5px;color:var(--muted);margin:-4px 0 12px;line-height:1.55;">A receita vem dos lançamentos. Para meses anteriores ao uso do sistema, informe a receita bruta na coluna "Receita informada" (só é usada quando o mês não tem lançamentos). ' +
-      'A folha de salários do Fator R inclui salários, pró-labore, 13º, férias, FGTS e a CPP recolhida (LC 123, art. 18, § 24).</p>' +
-      '<div class="sn-filtros" style="margin-bottom:12px;"><label>Início de atividade (se a empresa tem menos de 12 meses)<input type="month" id="snInicio" value="' + snEsc(cfg.inicioAtividade || '') + '"></label></div>' +
-      '<div class="table-wrap"><table class="sn-hist"><thead><tr><th>Competência</th><th class="num">Receita nos lançamentos</th><th class="num">Receita informada</th><th class="num">Folha de salários</th></tr></thead><tbody>' +
+      'A folha do Fator R vem do campo "Folha de salários" dos lançamentos; para meses antigos, informe aqui. Ela inclui salários, pró-labore, 13º, férias, FGTS e a CPP recolhida (LC 123, art. 18, § 24).</p>' +
+      '<p style="font-size:12.5px;margin:0 0 12px;">' + (function(){ var em = empresaById(empId) || {}; return 'Anexo no cadastro: <b>' + snEsc(SN_ANEXO_CURTO[em.anexoSimples] || (em.anexoSimples === 'POR_SERVICO' ? 'definido por serviço' : 'não definido (Anexo III)')) + '</b> · Início de atividade: <b>' + (em.inicioAtividade ? monthLabel(em.inicioAtividade) : '—') + '</b> <span style="color:var(--muted)">(altere em Empresas)</span>'; })() + '</p>' +
+      '<div class="table-wrap"><table class="sn-hist"><thead><tr><th>Competência</th><th class="num">Receita nos lançamentos</th><th class="num">Receita informada</th><th class="num">Folha nos lançamentos</th><th class="num">Folha informada</th></tr></thead><tbody>' +
       mesesHist.map(function(m){
-        var rl = (B.rec[empId] || {})[m] || 0, rh = (cfg.receitaHist || {})[m], fo = (cfg.folha || {})[m];
+        var rl = (B.rec[empId] || {})[m] || 0, rh = (cfg.receitaHist || {})[m], fo = (cfg.folha || {})[m], fl = (B.fol[empId] || {})[m] || 0;
         return '<tr><td>' + monthLabel(m) + (m === comp ? ' <span class="sn-pill">apuração</span>' : '') + '</td><td class="num">' + (rl ? fmt(rl) : '<span style="color:var(--muted)">—</span>') + '</td>' +
           '<td><input data-sn-rec="' + m + '" inputmode="decimal" placeholder="' + (rl ? 'usa lançamentos' : '0,00') + '" value="' + (rh ? fmt(rh) : '') + '"' + (rl ? ' disabled' : '') + '></td>' +
-          '<td><input data-sn-folha="' + m + '" inputmode="decimal" placeholder="0,00" value="' + (fo ? fmt(fo) : '') + '"></td></tr>';
+          '<td class="num">' + (fl ? fmt(fl) : '<span style="color:var(--muted)">—</span>') + '</td>' +
+          '<td><input data-sn-folha="' + m + '" inputmode="decimal" placeholder="' + (fl ? 'usa lançamentos' : '0,00') + '" value="' + (fo && !fl ? fmt(fo) : '') + '"' + (fl ? ' disabled' : '') + '></td></tr>';
       }).join('') +
-      '</tbody></table></div><div class="form-actions" style="margin-top:12px;"><button class="btn btn-primary" id="snSalvarHist" type="button">Salvar histórico e folha</button></div></div>';
+      '</tbody></table></div><div class="form-actions" style="margin-top:12px;"><button class="btn btn-primary" id="snSalvarHist" type="button">Salvar histórico anterior ao sistema</button></div></div>';
 
     html += snTabelasHtml(sn0, ctx.rbt12, comp);
     box.innerHTML = html;
@@ -7190,9 +7309,8 @@ window.addEventListener('error', function(e){
     $('snSalvarHist').addEventListener('click', function(){
       var all = loadSimplesCfg(), c = all[empId] || {};
       c.receitaHist = c.receitaHist || {}; c.folha = c.folha || {};
-      c.inicioAtividade = $('snInicio').value || '';
       box.querySelectorAll('[data-sn-rec]').forEach(function(inp){ if(inp.disabled) return; var v = snParseNum(inp.value); if(v > 0) c.receitaHist[inp.dataset.snRec] = v; else delete c.receitaHist[inp.dataset.snRec]; });
-      box.querySelectorAll('[data-sn-folha]').forEach(function(inp){ var v = snParseNum(inp.value); if(v > 0) c.folha[inp.dataset.snFolha] = v; else delete c.folha[inp.dataset.snFolha]; });
+      box.querySelectorAll('[data-sn-folha]').forEach(function(inp){ if(inp.disabled) return; var v = snParseNum(inp.value); if(v > 0) c.folha[inp.dataset.snFolha] = v; else delete c.folha[inp.dataset.snFolha]; });
       all[empId] = c; saveSimplesCfg(all);
       toast('Histórico e folha salvos. DAS recalculado.');
       renderSimples();
