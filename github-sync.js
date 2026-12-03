@@ -193,7 +193,8 @@
     busy = true;
     return Promise.resolve().then(fn).catch(function (e) {
       console.error('[sync]', e);
-      setStatus('error', e.message || 'Falha na sincronização');
+      if (!navigator.onLine || e instanceof TypeError) setStatus('pending', 'Sem internet: envia quando a conexão voltar');
+      else setStatus('error', e.message || 'Falha na sincronização');
     }).then(function () {
       busy = false;
       if (pendingAfterBusy) { pendingAfterBusy = false; if (meta().dirty) push(); }
@@ -439,6 +440,11 @@
     if (configured()) pull();
     window.addEventListener('focus', function () {
       if (configured() && !meta().dirty && Date.now() - lastPullAt > FOCUS_PULL_MS) pull();
+    });
+    // Voltou a internet: envia o que ficou pendente ou busca novidades
+    window.addEventListener('online', function () {
+      if (!configured()) return;
+      if (meta().dirty) push(); else pull();
     });
     document.addEventListener('visibilitychange', function () {
       if (document.visibilityState === 'hidden' && configured() && meta().dirty) push();
