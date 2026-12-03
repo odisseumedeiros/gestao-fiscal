@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Nostos">
+  <style>
+    .barco{transform-origin:260px 400px;animation:balanco 4.2s ease-in-out infinite}
+    .ondas{animation:mar 3.2s linear infinite}
+    @keyframes balanco{
+      0%{transform:translateY(0) rotate(-2.2deg)}
+      25%{transform:translateY(-5px) rotate(0deg)}
+      50%{transform:translateY(0) rotate(2.2deg)}
+      75%{transform:translateY(4px) rotate(0deg)}
+      100%{transform:translateY(0) rotate(-2.2deg)}
+    }
+    @keyframes mar{from{transform:translateX(0)}to{transform:translateX(-124px)}}
+    @media (prefers-reduced-motion:reduce){.barco,.ondas{animation:none}}
+  </style>
+  <defs>
+    <linearGradient id="nvFade" x1="0" x2="1">
+      <stop offset="0.08" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="0.17" stop-color="#fff"/>
+      <stop offset="0.83" stop-color="#fff"/>
+      <stop offset="0.92" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="nvMask" maskUnits="userSpaceOnUse" x="0" y="380" width="512" height="120"><rect x="0" y="400" width="512" height="80" fill="url(#nvFade)"/></mask>
+  </defs>
+  <rect width="512" height="512" fill="#F6F1E7"/>
+  <g mask="url(#nvMask)">
+    <path class="ondas" fill="none" stroke="#D9A441" stroke-width="10" stroke-linecap="round"
+      d="M-64 440 Q-33 416 -2 440 T60 440 T122 440 T184 440 T246 440 T308 440 T370 440 T432 440 T494 440 T556 440 T618 440"/>
+  </g>
+  <g class="barco">
+    <path fill="#0B2545" d="M166 326 L246 150 V326 Z"/>
+    <path fill="#0B2545" d="M262 92 C320 140 378 212 378 300 V326 H262 Z"/>
+    <path fill="#F6F1E7" d="M295 192 H321 L316 224 L348 218 V244 L316 238 L321 271 H295 L300 238 L268 244 V218 L300 224 Z"/>
+    <path fill="#0B2545" d="M120 341 H400 C395 380 370 404 330 404 H190 C150 404 125 380 120 341 Z"/>
+  </g>
+</svg>
