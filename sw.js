@@ -3,7 +3,7 @@
  * Rede primeiro (para sempre pegar a versão nova do app) e cache como reserva offline.
  * Chamadas à API do GitHub (sincronização) nunca passam pelo cache.
  */
-var CACHE = 'gestao-fiscal-v1';
+var CACHE = 'gestao-fiscal-v2';
 var ARQUIVOS = [
   './',
   './index.html',

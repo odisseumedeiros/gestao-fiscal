@@ -767,52 +767,36 @@
   .m-bar,.m-tabs,.m-backdrop{display:none;}
   .pwa-install{display:none;margin:8px 12px 0;width:calc(100% - 24px);border:1px solid #33456b;background:#22355c;color:#fff;border-radius:7px;padding:9px 10px;font:700 12.5px Arial,sans-serif;cursor:pointer;}
   .pwa-install.show{display:block;}
+  .m-inst{display:none;}
   @media(max-width:860px){
     html,body{overscroll-behavior-y:none;}
     .app{height:100dvh;}
+    .sidebar{display:none!important;}
     .m-bar{display:flex;align-items:center;gap:10px;position:fixed;top:0;left:0;right:0;z-index:30;
-      height:calc(56px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 8px 0;background:var(--n);color:#fff;border-bottom:3px solid var(--g);}
+      height:calc(56px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 6px 0 12px;background:var(--n);color:#fff;border-bottom:3px solid var(--g);}
     .m-ico{width:44px;height:44px;border:0;background:none;color:#fff;display:flex;align-items:center;justify-content:center;border-radius:8px;cursor:pointer;flex-shrink:0;}
-    .m-ico svg{width:24px;height:24px;}
     .m-ico:active{background:#22355c;}
-    .m-logo{width:34px;height:34px;border-radius:8px;flex-shrink:0;}
+    .m-logo{width:36px;height:36px;border-radius:8px;flex-shrink:0;}
     .m-tit{display:flex;flex-direction:column;line-height:1.15;min-width:0;flex:1;}
-    .m-tit strong{font-size:15px;letter-spacing:.3px;}
-    .m-tit span{font-size:12px;color:#CFD9EE;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+    .m-tit strong{font-size:16px;letter-spacing:.3px;}
+    .m-tit span{font-size:12px;color:#CFD9EE;}
+    .m-inst.show{display:block;border:1px solid #33456b;background:#22355c;color:#fff;border-radius:7px;padding:8px 12px;font:700 12.5px Arial,sans-serif;cursor:pointer;}
     .m-sync .gfs-dot{width:11px;height:11px;}
-    .sidebar{transform:translateX(-105%);transition:transform .22s ease;width:min(290px,84vw);z-index:50;box-shadow:8px 0 30px rgba(0,0,0,.25);
-      padding-top:calc(20px + env(safe-area-inset-top));padding-bottom:calc(14px + env(safe-area-inset-bottom));height:100dvh;}
-    .app.m-open .sidebar{transform:none;}
-    .m-backdrop{position:fixed;inset:0;background:rgba(10,18,36,.5);z-index:45;}
-    .app.m-open .m-backdrop{display:block;}
-    .nav-item{padding:12px 12px;font-size:15px;}
     .main{margin-left:0;width:100%;max-width:none;height:100dvh;
-      padding:calc(70px + env(safe-area-inset-top)) 12px calc(90px + env(safe-area-inset-bottom));}
-    .m-tabs{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;
-      border-top:1px solid var(--border);padding:4px 4px calc(4px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(26,41,73,.08);}
-    .m-tabs button{display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;color:var(--muted);font:600 11px Arial,sans-serif;padding:7px 2px;border-radius:8px;cursor:pointer;min-height:52px;}
-    .m-tabs button svg{width:22px;height:22px;}
-    .m-tabs button.on{color:var(--n);}
-    .m-tabs button.on svg{color:var(--g);}
+      padding:calc(70px + env(safe-area-inset-top)) 12px calc(28px + env(safe-area-inset-bottom));}
+    .view:not(#view-dashboard){display:none!important;}
+    #view-dashboard{display:block!important;}
+    #btnExportRelatorio{display:none!important;}
     .topbar{flex-direction:column;align-items:stretch;border-bottom-width:2px;}
     .topbar h1{font-size:20px;}
+    .topbar p{display:none;}
     .filter-bar{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:8px 10px;}
     .filter-bar .fx-drop,.filter-bar .fx-btn{width:100%;max-width:none;}
     .fx-btn{justify-content:space-between;height:44px;}
-    #btnExportRelatorio{grid-column:1 / -1;margin-left:0!important;justify-content:center;height:44px;}
     .card{padding:16px 18px;}
     .card-value{font-size:26px!important;}
     .panel{padding:14px;}
-    .form-grid{grid-template-columns:1fr!important;}
-    .form-grid > *{grid-column:auto!important;}
-    input,select,textarea{font-size:16px!important;min-height:44px;}
-    .view input:not([type=checkbox]):not([type=radio]):not([type=file]),.view select,.view textarea,.modal-box input:not([type=checkbox]):not([type=radio]),.modal-box select{width:100%!important;max-width:none!important;}
-    .btn{min-height:44px;}
-    .form-actions{flex-direction:column-reverse;align-items:stretch;}
-    .form-actions .btn{width:100%;justify-content:center;}
     .modal-box,.evol-box{max-height:92dvh;}
-    .sn-filtros{width:100%;}
-    .sn-filtros label{flex:1;}
     .fx-pop,.fx-pop-periodo{bottom:calc(12px + env(safe-area-inset-bottom));max-height:75dvh;overflow:auto;}
   }
 
@@ -921,19 +905,11 @@
 
 <div class="app">
   <header class="m-bar">
-    <button type="button" class="m-ico" id="mMenuBtn" aria-label="Abrir menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
     <img src="assets/nostos-navegando.svg" alt="" class="m-logo">
-    <div class="m-tit"><strong>Nostos</strong><span id="mViewTitle">Dashboard</span></div>
+    <div class="m-tit"><strong>Nostos</strong><span>Painel fiscal</span></div>
+    <button type="button" class="m-inst" id="mInstall" aria-label="Instalar app">Instalar</button>
     <button type="button" class="m-ico m-sync" id="mSyncBtn" aria-label="Sincronização"><i class="gfs-dot" id="mSyncDot"></i></button>
   </header>
-  <div class="m-backdrop" id="mBackdrop"></div>
-  <nav class="m-tabs" id="mTabs" aria-label="Navegação principal">
-    <button type="button" data-mv="dashboard" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Painel</button>
-    <button type="button" data-mv="lancamentos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Lançar</button>
-    <button type="button" data-mv="simples"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h2M12 11h2M8 15h2M12 15h2M8 19h2M12 19h4"/></svg>Simples</button>
-    <button type="button" data-mv="registros"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Registros</button>
-    <button type="button" data-mv="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>Mais</button>
-  </nav>
   <aside class="sidebar">
     <div class="brand">
       <img class="brand-logo" src="assets/nostos-navegando.svg" alt="Nostos">
