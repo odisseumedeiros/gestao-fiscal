@@ -8,25 +8,25 @@
 <script src="github-sync.js"></script>
 <style>
   :root{
-    --bg:#f4f6f9;
+    --bg:#ECEEF3;
     --surface:#ffffff;
-    --text:#1e293b;
-    --muted:#64748b;
-    --primary:#2563eb;
-    --primary-dark:#1d4ed8;
-    --primary-soft:#eff4ff;
-    --success:#10b981;
-    --success-soft:#ecfdf5;
-    --danger:#ef4444;
-    --danger-soft:#fef2f2;
-    --border:#e2e8f0;
+    --text:#1D2433;
+    --muted:#5D667A;
+    --primary:#1A2949;
+    --primary-dark:#24365F;
+    --primary-soft:#EEF2FA;
+    --success:#1E7B4A;
+    --success-soft:#EAF5EF;
+    --danger:#C0392B;
+    --danger-soft:#FBEDEB;
+    --border:#DFE4EE;
     --radius:10px;
-    --shadow:0 1px 2px rgba(15,23,42,.04), 0 1px 3px rgba(15,23,42,.06);
+    --shadow:0 1px 2px rgba(26,41,73,.04), 0 1px 3px rgba(26,41,73,.06);
   }
   *{box-sizing:border-box;}
   html,body{margin:0;padding:0;}
   body{
-    font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Arial,sans-serif;
+    font-family:Arial,Helvetica,sans-serif;
     background:var(--bg);
     color:var(--text);
     font-size:14px;
@@ -52,7 +52,7 @@
   .brand{display:flex;align-items:center;gap:10px;padding:6px 10px 22px;}
   .brand-mark{
     width:34px;height:34px;border-radius:9px;
-    background:linear-gradient(135deg,var(--primary),#4f8cff);
+    background:linear-gradient(135deg,var(--primary),#3D5A8A);
     display:flex;align-items:center;justify-content:center;
     color:#fff;font-weight:700;font-size:15px;
     flex-shrink:0;
@@ -101,7 +101,7 @@
     outline:none;
   }
   select:focus, input:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft);}
-  input[readonly]{background:#f8fafc;color:var(--muted);cursor:not-allowed;}
+  input[readonly]{background:#F4F5F9;color:var(--muted);cursor:not-allowed;}
   label.field-label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:6px;}
 
   .btn{
@@ -114,11 +114,11 @@
   .btn-primary{background:var(--primary);color:#fff;border-color:var(--primary);}
   .btn-primary:hover{background:var(--primary-dark);color:#fff;}
   .btn-success{background:var(--success);color:#fff;border-color:var(--success);}
-  .btn-success:hover{background:#059669;color:#fff;}
+  .btn-success:hover{background:#1E7B4A;color:#fff;}
   .btn-danger{color:var(--danger);}
   .btn-danger:hover{border-color:var(--danger);color:var(--danger);}
-  .btn-warning{color:#d97706;}
-  .btn-warning:hover{border-color:#d97706;color:#d97706;}
+  .btn-warning{color:#B4500F;}
+  .btn-warning:hover{border-color:#B4500F;color:#B4500F;}
   .btn-sm{padding:5px 10px;font-size:12px;border-radius:6px;}
   .btn-outline{background:transparent;border-color:var(--border);}
   .btn-outline:hover{background:var(--bg);}
@@ -158,7 +158,7 @@
   .chart-canvas-wrap.empresa-donut{height:200px;}
   .filter-chip{
     display:none;align-items:center;gap:6px;background:var(--primary-soft);color:var(--primary);
-    font-size:12px;font-weight:600;padding:5px 10px;border-radius:20px;cursor:pointer;border:1px solid #cddcfb;
+    font-size:12px;font-weight:600;padding:5px 10px;border-radius:20px;cursor:pointer;border:1px solid #C9D1E3;
   }
   .filter-chip.show{display:inline-flex;}
   .filter-chip .x{font-weight:800;}
@@ -183,7 +183,7 @@
   }
   .empty-chart-msg.show{display:flex;}
   .lib-error-banner{
-    display:none;background:var(--danger-soft);color:var(--danger);border:1px solid #fecaca;border-radius:8px;
+    display:none;background:var(--danger-soft);color:var(--danger);border:1px solid #EDC3BE;border-radius:8px;
     padding:10px 14px;font-size:12.5px;font-weight:600;margin-bottom:16px;
   }
   .lib-error-banner.show{display:block;}
@@ -345,7 +345,7 @@
   table{width:100%;border-collapse:collapse;font-size:13px;}
   thead th{
     text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);
-    padding:12px 16px;border-bottom:1px solid var(--border);background:#fafbfd;font-weight:700;white-space:nowrap;
+    padding:12px 16px;border-bottom:1px solid var(--border);background:#F4F5F9;font-weight:700;white-space:nowrap;
   }
   thead th.sortable{cursor:pointer;user-select:none;}
   thead th.sortable:hover{color:var(--primary);}
@@ -353,7 +353,7 @@
   thead th.sortable.sort-active .arrow{opacity:1;color:var(--primary);}
   tbody td{padding:11px 16px;border-bottom:1px solid var(--border);white-space:nowrap;}
   tbody tr:last-child td{border-bottom:none;}
-  tbody tr:hover{background:#fafbfd;}
+  tbody tr:hover{background:#F4F5F9;}
   tbody tr.editing{background:var(--primary-soft);}
   .num{text-align:right;font-variant-numeric:tabular-nums;}
   .badge{padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700;display:inline-block;cursor:pointer;}
@@ -387,7 +387,7 @@
   }
   .toast.show{opacity:1;transform:translateY(0);}
 
-  .preview-panel{background:#fafbfd;border:1px dashed var(--border);border-radius:var(--radius);padding:16px 18px;margin-top:18px;}
+  .preview-panel{background:#F4F5F9;border:1px dashed var(--border);border-radius:var(--radius);padding:16px 18px;margin-top:18px;}
   .preview-panel h4{margin:0 0 12px;font-size:12.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);}
   .preview-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 18px;}
   .preview-row{display:flex;justify-content:space-between;font-size:12.5px;padding:6px 0;border-bottom:1px dotted var(--border);}
@@ -408,7 +408,7 @@
   }
   .import-box h3{margin:0 0 12px;font-size:15px;}
   .import-box .hint{
-    background:#f8fafc;
+    background:#F4F5F9;
     border:1px solid var(--border);
     border-radius:6px;
     padding:12px 16px;
@@ -417,7 +417,7 @@
     margin:8px 0 14px;
   }
   .import-box .hint code{
-    background:#eef1f6;
+    background:#E6E9F1;
     padding:2px 6px;
     border-radius:4px;
     font-size:11px;
@@ -493,7 +493,7 @@
     font-size:13px;
   }
   .conciliacao-table thead th{
-    background:#f1f5f9;
+    background:#F4F5F9;
     padding:8px 10px;
     text-align:left;
     font-size:10px;
@@ -509,8 +509,8 @@
     border-bottom:1px solid var(--border);
     vertical-align:middle;
   }
-  .conciliacao-table tbody tr:hover{background:#f8fafc;}
-  .conciliacao-table tbody tr.row-ok{background:#ecfdf5;}
+  .conciliacao-table tbody tr:hover{background:#F4F5F9;}
+  .conciliacao-table tbody tr.row-ok{background:#EAF5EF;}
   .conciliacao-table .valor-cell{
     font-weight:600;
     text-align:right;
@@ -528,12 +528,12 @@
     font-size:11px;
     font-weight:600;
   }
-  .badge-empresa.azul{background:#dbeafe;color:#1d4ed8;}
-  .badge-empresa.rosa{background:#fce7f3;color:#be185d;}
-  .badge-empresa.verde{background:#d1fae5;color:#047857;}
-  .badge-empresa.amarelo{background:#fef3c7;color:#b45309;}
-  .badge-empresa.roxo{background:#ede9fe;color:#6d28d9;}
-  .badge-empresa.default{background:#e2e8f0;color:#475569;}
+  .badge-empresa.azul{background:#EEF2FA;color:#24365F;}
+  .badge-empresa.rosa{background:#FFF6F0;color:#B4500F;}
+  .badge-empresa.verde{background:#EAF5EF;color:#17643B;}
+  .badge-empresa.amarelo{background:#FFF4EC;color:#B4500F;}
+  .badge-empresa.roxo{background:#EEF2FA;color:#002884;}
+  .badge-empresa.default{background:#DFE4EE;color:#5D667A;}
 
   .conciliacao-resumo{
     display:flex;
@@ -578,19 +578,19 @@
     display:block;
     background:var(--danger-soft);
     color:var(--danger);
-    border:1px solid #fecaca;
+    border:1px solid #EDC3BE;
   }
   .import-status.sucesso{
     display:block;
     background:var(--success-soft);
     color:var(--success);
-    border:1px solid #a7f3d0;
+    border:1px solid #BFDCCB;
   }
   .import-status.info{
     display:block;
     background:var(--primary-soft);
     color:var(--primary);
-    border:1px solid #bfdbfe;
+    border:1px solid #C9D1E3;
   }
 
   .backup-textarea-area{
@@ -708,7 +708,7 @@
   .mn-subhint{font-size:12px;color:var(--muted);margin:0 0 12px;}
   .mn-regime{margin-top:6px;font-size:12px;color:var(--muted);min-height:18px;}
   .mn-regime .badge{cursor:default;padding:2px 8px;font-size:10.5px;}
-  .mn-others{margin-top:16px;border:1px solid var(--border);border-radius:8px;background:#fafbfd;}
+  .mn-others{margin-top:16px;border:1px solid var(--border);border-radius:8px;background:#F4F5F9;}
   .mn-others > summary{cursor:pointer;padding:10px 14px;font-size:12.5px;font-weight:600;color:var(--muted);user-select:none;}
   .mn-others[open] > summary{border-bottom:1px solid var(--border);}
   .mn-others .form-grid{padding:14px;}
@@ -721,10 +721,10 @@
   .mn-info-empty{font-size:12.5px;color:var(--muted);}
   .card.static{cursor:default;}
   .card.static:hover{border-color:var(--border);transform:none;}
-  tfoot td{padding:11px 16px;font-weight:700;border-top:2px solid var(--border);background:#fafbfd;white-space:nowrap;}
+  tfoot td{padding:11px 16px;font-weight:700;border-top:2px solid var(--border);background:#F4F5F9;white-space:nowrap;}
   /* ===== Modal de evolução mês a mês (Tributos / Carga) ===== */
-  #evolModal{background:rgba(15,23,42,0.45);}
-  .evol-box{background:var(--surface);color:var(--text);border:none;border-radius:16px;padding:28px 32px 30px;width:100%;max-width:920px;max-height:95vh;overflow-y:auto;box-shadow:0 20px 60px rgba(15,23,42,0.25);}
+  #evolModal{background:rgba(26,41,73,0.45);}
+  .evol-box{background:var(--surface);color:var(--text);border:none;border-radius:16px;padding:28px 32px 30px;width:100%;max-width:920px;max-height:95vh;overflow-y:auto;box-shadow:0 20px 60px rgba(26,41,73,0.25);}
   .evol-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;}
   .evol-head h3{margin:0;font-size:20px;font-weight:700;color:var(--text);padding:0;}
   .evol-sub{font-size:14px;color:var(--muted);margin-top:4px;}
@@ -753,6 +753,48 @@
   .evol-chips{display:flex;gap:6px;flex-wrap:wrap;}
   .evol-chip{display:inline-flex;align-items:center;padding:5px 12px;border-radius:20px;font-size:12.5px;font-weight:600;border:1px solid var(--border);color:var(--muted);cursor:pointer;background:#fff;}
   .evol-chip.active{background:var(--primary);color:#fff;border-color:var(--primary);}
+
+  /* ===== Identidade visual Grupo GBS (padrão Planejamento Tributário) ===== */
+  :root{--n:#1A2949;--g:#E8681E;--b:#002884;--k:#8A93A6;--paper:#F4F5F9;--tot:#EEF2FA;--line:#E6E9F1;--line3:#C9D1E3;}
+  body{font-family:Arial,Helvetica,sans-serif;font-size:14px;}
+  button,select,input,textarea{font-family:inherit;}
+  .sidebar{background:var(--n);border-right:0;border-top:5px solid var(--g);color:#fff;}
+  .brand-mark{background:var(--g)!important;border-radius:7px;}
+  .brand-text strong{color:#fff;}
+  .brand-text span{color:#CFD9EE;}
+  .nav-item{color:#CFD9EE;font-size:13.5px;border-radius:6px;}
+  .nav-item:hover{background:#22355c;color:#fff;}
+  .nav-item.active{background:var(--g);color:#fff;font-weight:700;}
+  .sidebar-foot{border-top-color:#33456b;}
+  .sidebar .gfs-foot:hover{background:#22355c;}
+  .sidebar .gfs-txt b{color:#fff;}
+  .sidebar .gfs-txt span{color:#CFD9EE;}
+  .topbar{padding-bottom:12px;border-bottom:2px solid var(--g);}
+  .topbar h1{font-size:23px;font-weight:700;color:var(--n);letter-spacing:0;}
+  .topbar p{color:var(--muted);}
+  .card{background:var(--paper);border:1px solid var(--border);border-left:4px solid var(--n);border-radius:8px;box-shadow:none;}
+  .card:hover{border-color:var(--border);border-left-color:var(--g);box-shadow:0 4px 14px rgba(26,41,73,.10);}
+  .card-label{color:var(--muted);font-size:12px;letter-spacing:.3px;}
+  .card-value{font-size:30px;color:var(--n);letter-spacing:0;}
+  .card-value.accent{color:var(--g);}
+  .card-value.success{color:var(--n);}
+  .panel{border-radius:8px;box-shadow:none;border-color:var(--border);}
+  .panel-head h3,.panel h3{color:var(--n);font-weight:700;font-size:15px;}
+  thead th{background:var(--n);color:#fff;font-size:11.5px;letter-spacing:.3px;border-bottom:0;padding:9px 14px;}
+  thead th.sortable:hover{color:#fff;background:#26396a;}
+  thead th.sortable.sort-active .arrow{color:var(--g);}
+  tbody td{border-bottom:1px solid var(--line);padding:9px 14px;}
+  tbody tr:hover{background:var(--paper);}
+  tr.total-row td,tfoot td{background:var(--tot);font-weight:700;}
+  .btn{border-radius:6px;}
+  .btn:hover{border-color:var(--n);color:var(--n);}
+  .btn-primary{background:var(--n);border-color:var(--n);color:#fff;}
+  .btn-primary:hover{background:#24365f;color:#fff;}
+  select:focus,input:focus{border-color:var(--n);box-shadow:0 0 0 3px rgba(26,41,73,.12);}
+  .modal-box{border-top:5px solid var(--g);border-radius:10px;}
+  .modal-box h3{color:var(--n);}
+  .modal-overlay{background:rgba(26,41,73,.45);}
+  @media print{.sidebar,.card,thead th{-webkit-print-color-adjust:exact;print-color-adjust:exact;}}
 </style>
 </head>
 <body>
@@ -1820,7 +1862,7 @@
         </div>
       </div>
 
-      <div class="backup-box" style="margin-top:16px;border-color:#fecaca;">
+      <div class="backup-box" style="margin-top:16px;border-color:#EDC3BE;">
         <div class="backup-icon" style="background:var(--danger-soft);color:var(--danger);"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a1 1 0 011-1h6a1 1 0 011 1v2m3 0-1 14a2 2 0 01-2 2H7a2 2 0 01-2-2L4 6"/></svg></div>
         <h3 style="color:var(--danger);">Apagar Todos os Dados</h3>
         <p>Remove permanentemente todas as empresas, serviços e lançamentos.</p>
@@ -2184,9 +2226,9 @@ window.addEventListener('error', function(e){
 
   var TRIB_KEYS = ['ICMS','PIS','COFINS','ISS','FUST','FUNTTEL','IRPJ','IRPJ_ADIC','CSLL','IBS','CBS'];
   var TRIB_COLORS = {
-    ICMS:'#f59e0b', PIS:'#2563eb', COFINS:'#0ea5e9', ISS:'#8b5cf6',
-    FUST:'#ec4899', FUNTTEL:'#14b8a6', IRPJ:'#ef4444', IRPJ_ADIC:'#f97316', CSLL:'#84cc16',
-    IBS:'#0891b2', CBS:'#6366f1'
+    ICMS:'#E8681E', PIS:'#1A2949', COFINS:'#8FA1C9', ISS:'#002884',
+    FUST:'#F2B48A', FUNTTEL:'#C9D1E3', IRPJ:'#3D5A8A', IRPJ_ADIC:'#B4500F', CSLL:'#8A93A6',
+    IBS:'#5D667A', CBS:'#6E86B8'
   };
   var TRIB_LABELS = {
     ICMS:'ICMS', PIS:'PIS', COFINS:'COFINS', ISS:'ISS',
@@ -2195,26 +2237,26 @@ window.addEventListener('error', function(e){
   };
 
   var FATURAMENTO_CORES = {
-    'UBOOK': '#2563eb',
-    'CIS': '#10b981',
-    'SCM': '#f59e0b',
-    'ND': '#ef4444',
-    'Serviços': '#8b5cf6',
-    'Venda': '#ec4899',
-    'Investimentos': '#14b8a6',
-    'Receitas Financeiras': '#f97316',
-    'Internet Fibra': '#2563eb',
-    'Telefonia': '#10b981',
-    'Cloud': '#f59e0b',
-    'Suporte': '#ef4444',
-    'Consultoria': '#8b5cf6',
-    'Software': '#ec4899',
-    'Hardware': '#14b8a6',
-    'Outros': '#94a3b8'
+    'UBOOK': '#1A2949',
+    'CIS': '#5D667A',
+    'SCM': '#E8681E',
+    'ND': '#3D5A8A',
+    'Serviços': '#002884',
+    'Venda': '#F2B48A',
+    'Investimentos': '#8FA1C9',
+    'Receitas Financeiras': '#B4500F',
+    'Internet Fibra': '#1A2949',
+    'Telefonia': '#5D667A',
+    'Cloud': '#E8681E',
+    'Suporte': '#3D5A8A',
+    'Consultoria': '#002884',
+    'Software': '#F2B48A',
+    'Hardware': '#8FA1C9',
+    'Outros': '#8A93A6'
   };
 
   var EMPRESA_CORES = [
-    '#2563eb', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#ec4899', '#14b8a6', '#f97316'
+    '#1A2949', '#E8681E', '#8FA1C9', '#002884', '#F2B48A', '#5D667A', '#B4500F', '#3D5A8A'
   ];
 
   window.addEventListener('chartjs-ready', function(){
@@ -2871,7 +2913,7 @@ window.addEventListener('error', function(e){
       ? 'Total de ' + fmtReal(totalGeral) + ' (' + fmtCompactBR(totalGeral) + ') em ' + linhas.length + ' tipo(s) de serviço/produto, no período filtrado.'
       : 'Nenhum lançamento encontrado no período filtrado.';
 
-    var cores = ['#2563eb','#f59e0b','#10b981','#8b5cf6','#ec4899','#0891b2','#ef4444','#84cc16','#6366f1','#14b8a6'];
+    var cores = ['#1A2949','#E8681E','#8FA1C9','#002884','#F2B48A','#5D667A','#B4500F','#8A93A6','#3D5A8A','#C9D1E3'];
 
     var html = linhas.map(function(item, idx){
       var pct = totalGeral > 0 ? (item.valor / totalGeral * 100) : 0;
@@ -2882,7 +2924,7 @@ window.addEventListener('error', function(e){
             '<span><strong>' + item.nome + '</strong></span>' +
             '<span style="color:var(--muted);">' + fmtReal(item.valor) + ' (' + fmtCompactBR(item.valor) + ') · ' + pct.toFixed(1) + '%</span>' +
           '</div>' +
-          '<div style="background:#eef1f6;border-radius:6px;height:8px;overflow:hidden;">' +
+          '<div style="background:#E6E9F1;border-radius:6px;height:8px;overflow:hidden;">' +
             '<div style="background:' + cor + ';width:' + Math.max(pct, 1) + '%;height:100%;"></div>' +
           '</div>' +
         '</div>';
@@ -2955,7 +2997,7 @@ window.addEventListener('error', function(e){
             '<span><strong>' + item.nome + '</strong></span>' +
             '<span style="color:var(--muted);">' + fmtReal(item.valor) + ' (' + fmtCompactBR(item.valor) + ') · ' + pct.toFixed(1) + '%</span>' +
           '</div>' +
-          '<div style="background:#eef1f6;border-radius:6px;height:8px;overflow:hidden;">' +
+          '<div style="background:#E6E9F1;border-radius:6px;height:8px;overflow:hidden;">' +
             '<div style="background:' + item.cor + ';width:' + Math.max(pct, 1) + '%;height:100%;"></div>' +
           '</div>' +
         '</div>';
@@ -2971,8 +3013,8 @@ window.addEventListener('error', function(e){
   // por tributo, para o gráfico bater com o valor mostrado no card.
   // ============================================================
   var EVOL_CFG = {
-    tributos: { titulo: 'Evolução dos Tributos a Pagar', metrica: 'Tributos a pagar mês a mês', cor: '#6366f1', rgb: '99,102,241', tipo: 'moeda' },
-    carga:    { titulo: 'Evolução da Carga Tributária', metrica: 'Carga tributária mês a mês', cor: '#8b5cf6', rgb: '139,92,246', tipo: 'pct' }
+    tributos: { titulo: 'Evolução dos Tributos a Pagar', metrica: 'Tributos a pagar mês a mês', cor: '#1A2949', rgb: '26,41,73', tipo: 'moeda' },
+    carga:    { titulo: 'Evolução da Carga Tributária', metrica: 'Carga tributária mês a mês', cor: '#002884', rgb: '0,40,132', tipo: 'pct' }
   };
 
   state.evolView = state.evolView || {};
@@ -3045,7 +3087,7 @@ window.addEventListener('error', function(e){
     $('evolValor').textContent = evolFmt(cfg.tipo, ultimo.v);
     var dEl = $('evolDelta');
     if(!anterior){
-      dEl.style.color = '#64748b';
+      dEl.style.color = '#5D667A';
       dEl.textContent = 'Sem mês anterior para comparar';
     } else {
       var dif = ultimo.v - anterior.v;
@@ -3059,11 +3101,11 @@ window.addEventListener('error', function(e){
         txt = Math.abs(dif / Math.abs(anterior.v) * 100).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%';
       }
       if(Math.abs(dif) < 0.005 || txt === null){
-        dEl.style.color = '#64748b';
+        dEl.style.color = '#5D667A';
         dEl.textContent = txt === null ? 'Sem base de comparação no mês anterior' : '= igual ao mês anterior';
       } else {
         // Para tributos e carga, subir é ruim (vermelho) e cair é bom (verde).
-        dEl.style.color = subiu ? '#dc2626' : '#059669';
+        dEl.style.color = subiu ? '#C0392B' : '#1E7B4A';
         dEl.textContent = (subiu ? '↑ ' : '↓ ') + txt + ' vs mês anterior';
       }
     }
@@ -3131,11 +3173,11 @@ window.addEventListener('error', function(e){
           plugins: {
             legend: { display: false },
             tooltip: {
-              backgroundColor: 'rgba(15,15,19,0.96)',
+              backgroundColor: 'rgba(26,41,73,0.96)',
               borderWidth: 0,
               cornerRadius: 10,
-              titleColor: '#f4f4f6',
-              bodyColor: '#d4d4dc',
+              titleColor: '#FFFFFF',
+              bodyColor: '#CFD9EE',
               padding: 12,
               displayColors: false,
               callbacks: {
@@ -3144,12 +3186,12 @@ window.addEventListener('error', function(e){
             }
           },
           scales: {
-            x: { grid: { display: false }, border: { display: false }, ticks: { color: '#64748b', font: { size: 12 } } },
+            x: { grid: { display: false }, border: { display: false }, ticks: { color: '#5D667A', font: { size: 12 } } },
             y: {
               grace: '12%',
-              grid: { color: '#eef1f6', borderDash: [4, 4] },
+              grid: { color: '#E6E9F1', borderDash: [4, 4] },
               border: { display: false },
-              ticks: { color: '#64748b', font: { size: 12 }, maxTicksLimit: 7, callback: function(v){ return evolEixo(cfg.tipo, v, casasEixo); } }
+              ticks: { color: '#5D667A', font: { size: 12 }, maxTicksLimit: 7, callback: function(v){ return evolEixo(cfg.tipo, v, casasEixo); } }
             }
           }
         }
@@ -3256,7 +3298,7 @@ window.addEventListener('error', function(e){
     for(var i = idxUltimo - 1; i >= 0; i--){ if(serieRecente.pontos[i].v !== null){ anterior = serieRecente.pontos[i]; break; } }
     var dEl = $('evolDelta');
     if(!anterior){
-      dEl.style.color = '#64748b';
+      dEl.style.color = '#5D667A';
       dEl.textContent = 'Sem mês anterior para comparar';
     } else {
       var dif = ultimo.v - anterior.v;
@@ -3266,10 +3308,10 @@ window.addEventListener('error', function(e){
       else if(anterior.v === 0) txt = null;
       else txt = Math.abs(dif / Math.abs(anterior.v) * 100).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%';
       if(Math.abs(dif) < 0.005 || txt === null){
-        dEl.style.color = '#64748b';
+        dEl.style.color = '#5D667A';
         dEl.textContent = txt === null ? 'Sem base de comparação no mês anterior' : '= igual ao mês anterior';
       } else {
-        dEl.style.color = subiu ? '#dc2626' : '#059669';
+        dEl.style.color = subiu ? '#C0392B' : '#1E7B4A';
         dEl.textContent = (subiu ? '↑ ' : '↓ ') + txt + ' vs mês anterior';
       }
     }
@@ -3341,18 +3383,18 @@ window.addEventListener('error', function(e){
           interaction: { mode: 'index', intersect: false },
           layout: { padding: { top: 8, right: 8 } },
           plugins: {
-            legend: { display: true, position: 'bottom', labels: { color: '#64748b', boxWidth: 12, usePointStyle: true, font: { size: 11.5 } } },
+            legend: { display: true, position: 'bottom', labels: { color: '#5D667A', boxWidth: 12, usePointStyle: true, font: { size: 11.5 } } },
             tooltip: {
-              backgroundColor: 'rgba(15,15,19,0.96)', borderWidth: 0, cornerRadius: 10,
-              titleColor: '#f4f4f6', bodyColor: '#d4d4dc', padding: 12,
+              backgroundColor: 'rgba(26,41,73,0.96)', borderWidth: 0, cornerRadius: 10,
+              titleColor: '#FFFFFF', bodyColor: '#CFD9EE', padding: 12,
               callbacks: { label: function(ctx){ return ctx.raw === null ? ctx.dataset.label + ': sem dado' : ctx.dataset.label + ': ' + evolFmt(cfg.tipo, ctx.raw); } }
             }
           },
           scales: {
-            x: { grid: { display: false }, border: { display: false }, ticks: { color: '#64748b', font: { size: 12 } } },
+            x: { grid: { display: false }, border: { display: false }, ticks: { color: '#5D667A', font: { size: 12 } } },
             y: {
-              grace: '12%', grid: { color: '#eef1f6', borderDash: [4, 4] }, border: { display: false },
-              ticks: { color: '#64748b', font: { size: 12 }, maxTicksLimit: 7, callback: function(v){ return evolEixo(cfg.tipo, v); } }
+              grace: '12%', grid: { color: '#E6E9F1', borderDash: [4, 4] }, border: { display: false },
+              ticks: { color: '#5D667A', font: { size: 12 }, maxTicksLimit: 7, callback: function(v){ return evolEixo(cfg.tipo, v); } }
             }
           }
         }
@@ -3453,7 +3495,7 @@ window.addEventListener('error', function(e){
             '<span><strong>' + item.nome + '</strong></span>' +
             '<span style="color:var(--muted);">' + fmtReal(item.valor) + ' (' + fmtCompactBR(item.valor) + ') · ' + pct.toFixed(1) + '%</span>' +
           '</div>' +
-          '<div style="background:#eef1f6;border-radius:6px;height:8px;overflow:hidden;">' +
+          '<div style="background:#E6E9F1;border-radius:6px;height:8px;overflow:hidden;">' +
             '<div style="background:' + item.cor + ';width:' + Math.max(pct, 1) + '%;height:100%;"></div>' +
           '</div>' +
         '</div>';
@@ -3560,7 +3602,7 @@ window.addEventListener('error', function(e){
     return Object.keys(anos).sort(function(a,b){ return b - a; });
   }
 
-  var ANO_CORES = ['#6366f1', '#14b8a6', '#f59e0b'];
+  var ANO_CORES = ['#8A93A6', '#1A2949', '#E8681E'];
 
   // ---- Estilo visual compartilhado dos gráficos (mesmo padrão do relatório exportado) ----
   function fmtCompact(v){
@@ -3601,15 +3643,15 @@ window.addEventListener('error', function(e){
       var a = chart.chartArea, ctx = chart.ctx, x = (a.left + a.right) / 2, y = (a.top + a.bottom) / 2;
       var arc = chart.getDatasetMeta(0).data[0];
       var inner = (arc && arc.innerRadius) ? arc.innerRadius : Math.min(a.right - a.left, a.bottom - a.top) / 4;
-      var maxW = inner * 1.6, fam = 'Segoe UI, sans-serif';
+      var maxW = inner * 1.6, fam = 'Arial, sans-serif';
       var vs = 18; ctx.font = '700 ' + vs + 'px ' + fam;
       while(ctx.measureText(o.value).width > maxW && vs > 9){ vs--; ctx.font = '700 ' + vs + 'px ' + fam; }
       var ts = Math.min(11, vs - 4); if(ts < 8) ts = 8;
       ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.font = '600 ' + ts + 'px ' + fam;
       while(ctx.measureText(o.title).width > maxW && ts > 7){ ts--; ctx.font = '600 ' + ts + 'px ' + fam; }
-      ctx.fillStyle = '#94a3b8'; ctx.fillText(o.title, x, y - vs * 0.75);
-      ctx.fillStyle = '#0f172a'; ctx.font = '700 ' + vs + 'px ' + fam; ctx.fillText(o.value, x, y + vs * 0.45);
+      ctx.fillStyle = '#8A93A6'; ctx.fillText(o.title, x, y - vs * 0.75);
+      ctx.fillStyle = '#1A2949'; ctx.font = '700 ' + vs + 'px ' + fam; ctx.fillText(o.value, x, y + vs * 0.45);
       ctx.restore();
     }
   };
@@ -3621,7 +3663,7 @@ window.addEventListener('error', function(e){
       var ctx = chart.ctx;
       chart.data.datasets.forEach(function(ds, i){
         chart.getDatasetMeta(i).data.forEach(function(bar, j){
-          ctx.save(); ctx.fillStyle = '#334155'; ctx.font = '600 11px Segoe UI, sans-serif';
+          ctx.save(); ctx.fillStyle = '#1A2949'; ctx.font = '600 11px Arial, sans-serif';
           ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
           ctx.fillText(fmtCompact(ds.data[j]), bar.x + 8, bar.y);
           ctx.restore();
@@ -3631,13 +3673,17 @@ window.addEventListener('error', function(e){
   };
   if(typeof Chart !== 'undefined'){
     try{
-      Chart.defaults.font.family = '"Inter","Segoe UI",-apple-system,Roboto,Arial,sans-serif';
+      Chart.defaults.font.family = 'Arial,Helvetica,sans-serif';
       Chart.defaults.font.size = 11;
+      Chart.defaults.color = '#5D667A';
+      Chart.defaults.borderColor = '#E6E9F1';
+      Chart.defaults.plugins.tooltip.borderColor = '#E8681E';
+      Chart.defaults.plugins.tooltip.borderWidth = 1;
       Chart.defaults.animation.duration = 800;
       Chart.defaults.animation.easing = 'easeOutQuart';
       Chart.defaults.plugins.legend.labels.usePointStyle = true;
-      Chart.defaults.plugins.legend.labels.pointStyle = 'circle';
-      Chart.defaults.plugins.tooltip.backgroundColor = 'rgba(15,23,42,0.94)';
+      Chart.defaults.plugins.legend.labels.pointStyle = 'rectRounded';
+      Chart.defaults.plugins.tooltip.backgroundColor = 'rgba(26,41,73,0.94)';
       Chart.defaults.plugins.tooltip.padding = 12;
       Chart.defaults.plugins.tooltip.cornerRadius = 10;
       Chart.defaults.plugins.tooltip.titleFont = {weight: '700', size: 12};
@@ -3662,7 +3708,7 @@ window.addEventListener('error', function(e){
         tooltip: { callbacks: { label: function(ctx){ return ' ' + ctx.dataset.label + ': ' + fmtReal(ctx.raw); } } }
       },
       scales: {
-        y: { beginAtZero: true, border: { display: false }, grid: { color: '#eef1f6', borderDash: [4, 4] },
+        y: { beginAtZero: true, border: { display: false }, grid: { color: '#E6E9F1', borderDash: [4, 4] },
              ticks: { padding: 8, callback: function(v){ return fmtCompact(v); } } },
         x: { border: { display: false }, grid: { display: false } }
       }
@@ -3802,13 +3848,13 @@ window.addEventListener('error', function(e){
           datasets: [
             {
               type: 'line', label: impostosLabel, data: impostosAtualData,
-              borderColor: '#2563eb', backgroundColor: '#2563eb', borderWidth: 2.5,
-              pointRadius: 3, pointBackgroundColor: '#2563eb', tension: 0.35
+              borderColor: '#1A2949', backgroundColor: '#1A2949', borderWidth: 2.5,
+              pointRadius: 3, pointBackgroundColor: '#1A2949', tension: 0.35
             },
             {
               type: 'line', label: impostosLabel + ' (Ano Anterior)', data: impostosAnteriorData,
-              borderColor: '#94a3b8', backgroundColor: '#94a3b8', borderWidth: 2, borderDash: [6, 4],
-              pointRadius: 2, pointBackgroundColor: '#94a3b8', tension: 0.35
+              borderColor: '#8A93A6', backgroundColor: '#8A93A6', borderWidth: 2, borderDash: [6, 4],
+              pointRadius: 2, pointBackgroundColor: '#8A93A6', tension: 0.35
             }
           ]
         },
@@ -3820,7 +3866,7 @@ window.addEventListener('error', function(e){
           datasets: [
             {
               type: 'bar', label: 'Faturamento Bruto', data: faturamentoData,
-              backgroundColor: '#10b981', borderRadius: 5, maxBarThickness: 42
+              backgroundColor: '#1E7B4A', borderRadius: 5, maxBarThickness: 42
             }
           ]
         },
@@ -3887,7 +3933,7 @@ window.addEventListener('error', function(e){
       if(valor > 0){
         labels.push(key);
         data.push(valor);
-        var cor = FATURAMENTO_CORES[key] || '#94a3b8';
+        var cor = FATURAMENTO_CORES[key] || '#8A93A6';
         colors.push(cor);
         total += valor;
       }
@@ -3926,7 +3972,7 @@ window.addEventListener('error', function(e){
           labels: labels,
           datasets: [{
             data: data,
-            backgroundColor: colors.map(gradH),
+            backgroundColor: function(c){ return gradH(colors[c.dataIndex] || "#8A93A6")(c); },
             borderWidth: 0,
             borderRadius: 8,
             borderSkipped: false,
@@ -4162,10 +4208,10 @@ window.addEventListener('error', function(e){
     });
 
     var colors = divergenciaData.map(function(v){
-      return v >= 0 ? 'rgba(16, 185, 129, 0.8)' : 'rgba(239, 68, 68, 0.8)';
+      return v >= 0 ? 'rgba(30,123,74, 0.8)' : 'rgba(192,57,43, 0.8)';
     });
     var colorsIss = divergenciaIssData.map(function(v){
-      return v >= 0 ? 'rgba(139, 92, 246, 0.8)' : 'rgba(249, 115, 22, 0.8)';
+      return v >= 0 ? 'rgba(0,40,132, 0.8)' : 'rgba(232,104,30, 0.8)';
     });
 
     try{
@@ -4209,7 +4255,7 @@ window.addEventListener('error', function(e){
           scales: {
             y: {
               title: { display: true, text: 'Diferença (R$)', font: { size: 11 } },
-              grid: { color: '#eef1f6', borderDash: [4, 4] },
+              grid: { color: '#E6E9F1', borderDash: [4, 4] },
               border: { display: false },
               ticks: { 
                 callback: function(v){ return Number(v).toLocaleString('pt-BR'); } 
@@ -4270,7 +4316,7 @@ window.addEventListener('error', function(e){
       var empresaNome = empresa ? empresa.nome : 'Empresa';
       var servicoNome = servico ? servico.descricao : 'Serviço';
       var sinal = dif >= 0 ? 'Superávit' : 'Déficit';
-      var cor = dif >= 0 ? '#10b981' : '#ef4444';
+      var cor = dif >= 0 ? '#1E7B4A' : '#C0392B';
       return '' +
         '<div class="mini-card-empresa" data-open-div-lanc="' + l.id + '" style="cursor:pointer;margin-bottom:8px;" title="Clique para editar">' +
           '<div class="lab"><strong>' + empresaNome + '</strong> — ' + servicoNome + '</div>' +
@@ -4360,7 +4406,7 @@ window.addEventListener('error', function(e){
         majoracaoHtml = '<span style="color:var(--muted);">Não</span> <span style="color:var(--muted);font-size:11px;">(fora da vigência configurada: ' + (cfgMajoracao.dataInicio || '—') + ' a ' + (cfgMajoracao.dataFim || 'atual') + ')</span>';
       } else if(g.majorado > 0.005){
         majorou = true;
-        majoracaoHtml = '<span style="color:#d97706;">Sim</span> <span style="color:var(--muted);font-size:11px;">(base ' + fmt(faturamentoBaseMaj) + ' &gt; limite ' + fmt(cfgMajoracao.limite) + ')</span>';
+        majoracaoHtml = '<span style="color:#B4500F;">Sim</span> <span style="color:var(--muted);font-size:11px;">(base ' + fmt(faturamentoBaseMaj) + ' &gt; limite ' + fmt(cfgMajoracao.limite) + ')</span>';
       } else {
         majorou = false;
         var falta = Math.max(cfgMajoracao.limite - faturamentoBaseMaj, 0);
@@ -4527,7 +4573,7 @@ window.addEventListener('error', function(e){
     donutWrap.classList.remove('show');
 
     var donutData = TRIB_KEYS.map(function(k){ return Math.max(0, monthAgg.tributos[k]); });
-    var donutColors = TRIB_KEYS.map(function(k){ return (state.tributoFilter && state.tributoFilter!==k) ? '#e2e8f0' : TRIB_COLORS[k]; });
+    var donutColors = TRIB_KEYS.map(function(k){ return (state.tributoFilter && state.tributoFilter!==k) ? '#DFE4EE' : TRIB_COLORS[k]; });
 
     try{
       state.charts.donut = new Chart(donutCanvas, {
@@ -4913,7 +4959,7 @@ window.addEventListener('error', function(e){
         if(valor > 0){
           servicoLabels.push(key);
           servicoData.push(valor);
-          servicoColors.push(FATURAMENTO_CORES[key] || '#94a3b8');
+          servicoColors.push(FATURAMENTO_CORES[key] || '#8A93A6');
         }
       });
     }
@@ -4944,7 +4990,7 @@ window.addEventListener('error', function(e){
           var variacaoPp = cargaMes - cargaAnt;
           if(Math.abs(variacaoPp) > 2){
             var subiu = variacaoPp > 0;
-            setaHtml = ' <span style="color:' + (subiu ? '#dc2626' : '#2563eb') + ';font-weight:700;font-size:11px;" title="' + (subiu ? 'Alta' : 'Queda') + ' de ' + Math.abs(variacaoPp).toFixed(2) + ' p.p. vs. mês anterior">' + (subiu ? '▲' : '▼') + ' ' + Math.abs(variacaoPp).toFixed(1) + 'pp</span>';
+            setaHtml = ' <span style="color:' + (subiu ? '#C0392B' : '#1A2949') + ';font-weight:700;font-size:11px;" title="' + (subiu ? 'Alta' : 'Queda') + ' de ' + Math.abs(variacaoPp).toFixed(2) + ' p.p. vs. mês anterior">' + (subiu ? '▲' : '▼') + ' ' + Math.abs(variacaoPp).toFixed(1) + 'pp</span>';
           }
         }
         return { competencia: monthLabel(m), faturamento: fmt(data.faturamento), totalTributos: fmt(data.totalTributos), cargaPct: cargaMes.toFixed(2) + '%' + setaHtml, diferencaIcms: fmt(data.diferencaIcmsTotal), ok: okStatus, diferencaIss: fmt(data.diferencaIssTotal), okIss: okStatusIss };
@@ -4997,7 +5043,7 @@ window.addEventListener('error', function(e){
         Object.keys(dm.faturamentoPorServico).sort(function(a,b){ return dm.faturamentoPorServico[b] - dm.faturamentoPorServico[a]; }).forEach(function(key){
           var val = dm.faturamentoPorServico[key] || 0;
           if(val > 0){
-            sLabels.push(key); sData.push(val); sColors.push(FATURAMENTO_CORES[key] || '#94a3b8');
+            sLabels.push(key); sData.push(val); sColors.push(FATURAMENTO_CORES[key] || '#8A93A6');
             sRows.push({ label: key, valor: fmt(val), pct: (dm.faturamento > 0 ? val/dm.faturamento*100 : 0).toFixed(2) + '%' });
           }
         });
@@ -5119,11 +5165,11 @@ window.addEventListener('error', function(e){
     var html = '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8">';
     html += '<title>Relatório Executivo Fiscal</title>';
     html += '<style>\n' +
-      ':root{--bg:#f4f6f9;--surface:#ffffff;--text:#1e293b;--muted:#64748b;--primary:#2563eb;--primary-soft:#eff4ff;' +
-      '--success:#10b981;--success-soft:#ecfdf5;--danger:#ef4444;--danger-soft:#fef2f2;--border:#e2e8f0;--radius:10px;' +
-      '--shadow:0 1px 2px rgba(15,23,42,.04), 0 1px 3px rgba(15,23,42,.06);}\n' +
+      ':root{--bg:#ECEEF3;--surface:#ffffff;--text:#1D2433;--muted:#5D667A;--primary:#1A2949;--primary-soft:#EEF2FA;' +
+      '--success:#1E7B4A;--success-soft:#EAF5EF;--danger:#C0392B;--danger-soft:#FBEDEB;--border:#DFE4EE;--radius:10px;' +
+      '--shadow:0 1px 2px rgba(26,41,73,.04), 0 1px 3px rgba(26,41,73,.06);}\n' +
       '*{box-sizing:border-box;}\n' +
-      'body{font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;padding:28px;font-size:14px;}\n' +
+      'body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);margin:0;padding:28px;font-size:14px;}\n' +
       '.topbar{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:20px;border-bottom:1px solid var(--border);padding-bottom:16px;}\n' +
       '.topbar h1{margin:0 0 4px;font-size:22px;color:var(--text);}\n' +
       '.topbar p{margin:0;color:var(--muted);font-size:13px;}\n' +
@@ -5169,42 +5215,43 @@ window.addEventListener('error', function(e){
       '.no-print{margin-bottom:16px;}\n' +
       '.btn-print{background:var(--primary);color:#fff;border:none;border-radius:8px;padding:9px 16px;font-size:13px;cursor:pointer;}\n' +
       '@media print{ body{background:#fff;padding:6px;} .no-print{display:none;} .card,.panel{box-shadow:none;} }\n' +
-      'body{background:linear-gradient(180deg,#e0e7ff 0,#f4f6f9 300px) no-repeat;background-color:#f4f6f9;}\n' +
-      '.topbar{border-bottom:none;background:linear-gradient(135deg,#1e1b4b,#4338ca 70%,#6366f1);color:#fff;border-radius:16px;padding:20px 24px;margin-bottom:18px;box-shadow:0 10px 30px rgba(67,56,202,.25);}\n' +
-      '.topbar h1{color:#fff;}.topbar p{color:#c7d2fe;}.meta{color:#c7d2fe;}.meta strong{color:#fff;}\n' +
-      '.card{border:none;border-radius:14px;box-shadow:0 6px 20px rgba(15,23,42,.07);position:relative;overflow:hidden;padding-left:22px;}\n' +
-      '.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,#6366f1,#8b5cf6);}\n' +
-      '.cards-grid .card:nth-child(2)::before{background:linear-gradient(180deg,#10b981,#14b8a6);}\n' +
-      '.cards-grid .card:nth-child(3)::before{background:linear-gradient(180deg,#f59e0b,#f97316);}\n' +
-      '.panel{border:none;border-radius:14px;box-shadow:0 6px 20px rgba(15,23,42,.06);padding:18px 20px;}\n' +
+      'body{background:linear-gradient(180deg,#e0e7ff 0,#ECEEF3 300px) no-repeat;background-color:#ECEEF3;}\n' +
+      '.topbar{border-bottom:none;background:linear-gradient(135deg,#1A2949,#1A2949 70%,#1A2949);color:#fff;border-radius:16px;padding:20px 24px;margin-bottom:18px;box-shadow:0 10px 30px rgba(26,41,73,.25);}\n' +
+      '.topbar h1{color:#fff;}.topbar p{color:#C9D1E3;}.meta{color:#C9D1E3;}.meta strong{color:#fff;}\n' +
+      '.card{border:none;border-radius:14px;box-shadow:0 6px 20px rgba(26,41,73,.07);position:relative;overflow:hidden;padding-left:22px;}\n' +
+      '.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,#1A2949,#002884);}\n' +
+      '.cards-grid .card:nth-child(2)::before{background:linear-gradient(180deg,#1E7B4A,#8FA1C9);}\n' +
+      '.cards-grid .card:nth-child(3)::before{background:linear-gradient(180deg,#E8681E,#B4500F);}\n' +
+      '.panel{border:none;border-radius:14px;box-shadow:0 6px 20px rgba(26,41,73,.06);padding:18px 20px;}\n' +
       '.panel h3{font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px;}\n' +
-      '.panel h3::before{content:"";width:4px;height:14px;border-radius:2px;background:linear-gradient(180deg,#6366f1,#8b5cf6);display:inline-block;}\n' +
-      '.chart-sub-title{font-size:11.5px;font-weight:700;color:#6366f1;text-transform:uppercase;letter-spacing:.05em;margin:8px 0 2px;}\n' +
+      '.panel h3::before{content:"";width:4px;height:14px;border-radius:2px;background:linear-gradient(180deg,#1A2949,#002884);display:inline-block;}\n' +
+      '.chart-sub-title{font-size:11.5px;font-weight:700;color:#1A2949;text-transform:uppercase;letter-spacing:.05em;margin:8px 0 2px;}\n' +
       '.chart-wrap.split{height:215px;}\n' +
-      '.year-chip.active{background:#6366f1;border-color:#6366f1;}\n' +
-      '.tabs{display:inline-flex;gap:4px;background:#e2e8f0;padding:4px;border-radius:12px;margin-bottom:18px;}\n' +
-      '.tab-btn{border:none;background:transparent;padding:9px 22px;border-radius:9px;font-size:13.5px;font-weight:700;color:#475569;cursor:pointer;}\n' +
-      '.tab-btn.active{background:#fff;color:#4338ca;box-shadow:0 2px 8px rgba(15,23,42,.12);}\n' +
+      '.year-chip.active{background:#1A2949;border-color:#1A2949;}\n' +
+      '.tabs{display:inline-flex;gap:4px;background:#DFE4EE;padding:4px;border-radius:12px;margin-bottom:18px;}\n' +
+      '.tab-btn{border:none;background:transparent;padding:9px 22px;border-radius:9px;font-size:13.5px;font-weight:700;color:#5D667A;cursor:pointer;}\n' +
+      '.tab-btn.active{background:#fff;color:#1A2949;box-shadow:0 2px 8px rgba(26,41,73,.12);}\n' +
       '.tab-pane{display:none;}.tab-pane.active{display:block;}\n' +
       '#pane-tabelas h2.section-title:first-child{border-top:none;margin-top:4px;}\n' +
-      '.tab-fat th{background:#1e293b;color:#fff;border-color:#334155;}\n' +
-      '.tab-fat tbody tr:nth-child(even) td{background:#f8fafc;}\n' +
-      '.var-up{color:#059669;font-weight:700;}.var-down{color:#dc2626;font-weight:700;}\n' +
-      'table{border-collapse:separate;border-spacing:0;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;box-shadow:0 4px 16px rgba(15,23,42,.05);}\n' +
-      'th{background:#1e293b;color:#fff;border:none;border-right:1px solid #334155;font-size:11.5px;padding:11px 12px;}\n' +
+      '.tab-fat th{background:#1D2433;color:#fff;border-color:#1A2949;}\n' +
+      '.tab-fat tbody tr:nth-child(even) td{background:#F4F5F9;}\n' +
+      '.var-up{color:#1E7B4A;font-weight:700;}.var-down{color:#C0392B;font-weight:700;}\n' +
+      'table{border-collapse:separate;border-spacing:0;border:1px solid #DFE4EE;border-radius:12px;overflow:hidden;box-shadow:0 4px 16px rgba(26,41,73,.05);}\n' +
+      'th{background:#1D2433;color:#fff;border:none;border-right:1px solid #1A2949;font-size:11.5px;padding:11px 12px;}\n' +
       'th:last-child{border-right:none;}\n' +
-      'td{border:none;border-top:1px solid #eef1f6;border-right:1px solid #eef1f6;padding:9px 12px;font-size:12.5px;}\n' +
+      'td{border:none;border-top:1px solid #E6E9F1;border-right:1px solid #E6E9F1;padding:9px 12px;font-size:12.5px;}\n' +
       'td:last-child{border-right:none;}\n' +
-      'tbody tr:nth-child(even) td{background:#f8fafc;}\n' +
+      'tbody tr:nth-child(even) td{background:#F4F5F9;}\n' +
       'td:first-child{font-weight:700;}\n' +
-      'tr.total-row td{font-weight:700;background:#f1f5f9 !important;}\n' +
-      '@media print{ .tab-pane{display:block !important;} .tabs{display:none;} #pane-tabelas{page-break-before:always;} .topbar{background:#fff;color:#000;box-shadow:none;} .topbar h1,.meta strong{color:#000;} .topbar p,.meta{color:#475569;} }\n' +
+      'tr.total-row td{font-weight:700;background:#F4F5F9 !important;}\n' +
+      '@media print{ .tab-pane{display:block !important;} .tabs{display:none;} #pane-tabelas{page-break-before:always;} .topbar{background:#fff;color:#000;box-shadow:none;} .topbar h1,.meta strong{color:#000;} .topbar p,.meta{color:#5D667A;} }\n' +
+      'body{font-family:Arial,Helvetica,sans-serif;background:#ECEEF3!important;}.topbar{background:#1A2949!important;border-top:6px solid #E8681E;border-radius:10px;box-shadow:none;}.topbar p,.meta{color:#CFD9EE!important;}.card{background:#F4F5F9;border:1px solid #DFE4EE;border-left:4px solid #1A2949;border-radius:8px;box-shadow:none;padding-left:18px;}.card::before{display:none!important;}.card-value{font-size:30px;color:#1A2949;}.card-value.accent{color:#E8681E;}.card-value.success{color:#1A2949;}.panel{border:1px solid #DFE4EE;border-radius:8px;box-shadow:none;}.panel h3{color:#1A2949;font-size:15px;}.panel h3::before{background:#E8681E!important;}h2.section-title{color:#1A2949;font-size:19px;border-top:none;border-bottom:2px solid #E8681E;padding-bottom:8px;}th{background:#1A2949!important;color:#fff!important;border:0!important;}td{border:0!important;border-bottom:1px solid #E6E9F1!important;}table{border:1px solid #DFE4EE;border-radius:8px;}.total-row td{background:#EEF2FA!important;}.tab-btn.active{background:#E8681E;color:#fff;box-shadow:none;}.btn-print{background:#1A2949;}@media print{.topbar,th,.card{-webkit-print-color-adjust:exact;print-color-adjust:exact;}}\n' +
       '</style></head><body>';
 
     html += '<div class="no-print" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">' +
       '<button class="btn-print" onclick="window.print()">🖨️ Imprimir / Salvar PDF</button>' +
       '<label style="font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px;">Filtrar por empresa: ' +
-      '<select id="repEmpresaFilter" style="padding:6px 10px;border-radius:8px;border:1px solid #e2e8f0;font-size:13px;"></select></label></div>';
+      '<select id="repEmpresaFilter" style="padding:6px 10px;border-radius:8px;border:1px solid #DFE4EE;font-size:13px;"></select></label></div>';
 
     html += '<div class="topbar"><div><h1>Dashboard Fiscal — Relatório Executivo</h1>' +
       '<p>Visão consolidada da carga tributária e faturamento por competência.</p></div>' +
@@ -5299,7 +5346,7 @@ window.addEventListener('error', function(e){
       'var relMainChartAnos = [];\n' +
       'var relCurrentKey = null;\n' +
       'var relSelectedMonth = null;\n' +
-      'var ANO_CORES_REP = [\'#6366f1\',\'#14b8a6\',\'#f59e0b\'];\n' +
+      'var ANO_CORES_REP = [\'#8A93A6\',\'#1A2949\',\'#E8681E\'];\n' +
       'function fmtNum(v){ return Number(v||0).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2}); }\n' +
       'function fmtCompact(v){ var n=Number(v||0), a=Math.abs(n); if(a>=1e6) return (n/1e6).toLocaleString("pt-BR",{maximumFractionDigits:1})+" mi"; if(a>=1e3) return (n/1e3).toLocaleString("pt-BR",{maximumFractionDigits:0})+" mil"; return n.toLocaleString("pt-BR"); }\n' +
       'function hexA(hex,a){ var h=hex.replace("#",""); if(h.length===3){ h=h.split("").map(function(c){ return c+c; }).join(""); } var n=parseInt(h,16); return "rgba("+((n>>16)&255)+","+((n>>8)&255)+","+(n&255)+","+a+")"; }\n' +
@@ -5307,23 +5354,26 @@ window.addEventListener('error', function(e){
       'function gradH(hex){ return function(c){ var ch=c.chart, a=ch.chartArea; if(!a || !/^#/.test(hex)) return hex; var g=ch.ctx.createLinearGradient(a.left,0,a.right,0); g.addColorStop(0,hexA(hex,0.4)); g.addColorStop(1,hex); return g; }; }\n' +
       'function destroyCharts(){ Object.keys(currentCharts).forEach(function(k){ try{ currentCharts[k].destroy(); }catch(e){} }); currentCharts = {}; }\n' +
       'if(typeof Chart !== "undefined"){\n' +
-      '  Chart.defaults.font.family = \'"Inter","Segoe UI",-apple-system,Roboto,Arial,sans-serif\';\n' +
+      '  Chart.defaults.font.family = \'Arial,Helvetica,sans-serif\';\n' +
       '  Chart.defaults.font.size = 11;\n' +
-      '  Chart.defaults.color = "#64748b";\n' +
+      '  Chart.defaults.color = "#5D667A";\n' +
+      '  Chart.defaults.borderColor = "#E6E9F1";\n' +
+      '  Chart.defaults.plugins.tooltip.borderColor = "#E8681E";\n' +
+      '  Chart.defaults.plugins.tooltip.borderWidth = 1;\n' +
       '  Chart.defaults.animation.duration = 800;\n' +
       '  Chart.defaults.animation.easing = "easeOutQuart";\n' +
       '  Chart.defaults.plugins.legend.labels.usePointStyle = true;\n' +
-      '  Chart.defaults.plugins.legend.labels.pointStyle = "circle";\n' +
-      '  Chart.defaults.plugins.tooltip.backgroundColor = "rgba(15,23,42,0.94)";\n' +
+      '  Chart.defaults.plugins.legend.labels.pointStyle = "rectRounded";\n' +
+      '  Chart.defaults.plugins.tooltip.backgroundColor = "rgba(26,41,73,0.94)";\n' +
       '  Chart.defaults.plugins.tooltip.padding = 12;\n' +
       '  Chart.defaults.plugins.tooltip.cornerRadius = 10;\n' +
       '  Chart.defaults.plugins.tooltip.titleFont = {weight:"700",size:12};\n' +
       '  Chart.defaults.plugins.tooltip.boxPadding = 5;\n' +
       '  Chart.defaults.plugins.tooltip.usePointStyle = true;\n' +
       '}\n' +
-      'var centerTextPlugin = { id:"centerText", afterDatasetsDraw:function(chart){ var o = chart.options.plugins.centerText; if(!o) return; var a=chart.chartArea, ctx=chart.ctx, x=(a.left+a.right)/2, y=(a.top+a.bottom)/2; var arc=chart.getDatasetMeta(0).data[0]; var inner=(arc && arc.innerRadius) ? arc.innerRadius : Math.min(a.right-a.left,a.bottom-a.top)/4; var maxW=inner*1.6, fam="Segoe UI, sans-serif"; var vs=18; ctx.font="700 "+vs+"px "+fam; while(ctx.measureText(o.value).width>maxW && vs>9){ vs--; ctx.font="700 "+vs+"px "+fam; } var ts=Math.min(11,vs-4); if(ts<8) ts=8; ctx.save(); ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.font="600 "+ts+"px "+fam; while(ctx.measureText(o.title).width>maxW && ts>7){ ts--; ctx.font="600 "+ts+"px "+fam; } ctx.fillStyle="#94a3b8"; ctx.fillText(o.title, x, y-vs*0.75); ctx.fillStyle="#0f172a"; ctx.font="700 "+vs+"px "+fam; ctx.fillText(o.value, x, y+vs*0.45); ctx.restore(); } };\n' +
-      'var barValueLabels = { id:"barValueLabels", afterDatasetsDraw:function(chart){ var o = chart.options.plugins.barValueLabels; if(!o || !o.enabled) return; var ctx=chart.ctx; chart.data.datasets.forEach(function(ds,i){ chart.getDatasetMeta(i).data.forEach(function(bar,j){ ctx.save(); ctx.fillStyle="#334155"; ctx.font="600 11px Segoe UI, sans-serif"; ctx.textBaseline="middle"; ctx.textAlign="left"; ctx.fillText(fmtCompact(ds.data[j]), bar.x+8, bar.y); ctx.restore(); }); }); } };\n' +
-      'function baseScales(){ return { y:{ beginAtZero:true, border:{display:false}, grid:{color:"#eef1f6", borderDash:[4,4]}, ticks:{padding:8, callback:function(v){ return fmtCompact(v); }} }, x:{ border:{display:false}, grid:{display:false} } }; }\n' +
+      'var centerTextPlugin = { id:"centerText", afterDatasetsDraw:function(chart){ var o = chart.options.plugins.centerText; if(!o) return; var a=chart.chartArea, ctx=chart.ctx, x=(a.left+a.right)/2, y=(a.top+a.bottom)/2; var arc=chart.getDatasetMeta(0).data[0]; var inner=(arc && arc.innerRadius) ? arc.innerRadius : Math.min(a.right-a.left,a.bottom-a.top)/4; var maxW=inner*1.6, fam="Arial, sans-serif"; var vs=18; ctx.font="700 "+vs+"px "+fam; while(ctx.measureText(o.value).width>maxW && vs>9){ vs--; ctx.font="700 "+vs+"px "+fam; } var ts=Math.min(11,vs-4); if(ts<8) ts=8; ctx.save(); ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.font="600 "+ts+"px "+fam; while(ctx.measureText(o.title).width>maxW && ts>7){ ts--; ctx.font="600 "+ts+"px "+fam; } ctx.fillStyle="#8A93A6"; ctx.fillText(o.title, x, y-vs*0.75); ctx.fillStyle="#1A2949"; ctx.font="700 "+vs+"px "+fam; ctx.fillText(o.value, x, y+vs*0.45); ctx.restore(); } };\n' +
+      'var barValueLabels = { id:"barValueLabels", afterDatasetsDraw:function(chart){ var o = chart.options.plugins.barValueLabels; if(!o || !o.enabled) return; var ctx=chart.ctx; chart.data.datasets.forEach(function(ds,i){ chart.getDatasetMeta(i).data.forEach(function(bar,j){ ctx.save(); ctx.fillStyle="#1A2949"; ctx.font="600 11px Arial, sans-serif"; ctx.textBaseline="middle"; ctx.textAlign="left"; ctx.fillText(fmtCompact(ds.data[j]), bar.x+8, bar.y); ctx.restore(); }); }); } };\n' +
+      'function baseScales(){ return { y:{ beginAtZero:true, border:{display:false}, grid:{color:"#E6E9F1", borderDash:[4,4]}, ticks:{padding:8, callback:function(v){ return fmtCompact(v); }} }, x:{ border:{display:false}, grid:{display:false} } }; }\n' +
       'function relOpts(){ return { responsive:true, maintainAspectRatio:false, interaction:{mode:"index",intersect:false}, plugins:{ legend:{position:"top",align:"end",labels:{boxWidth:8,boxHeight:8,padding:14}}, tooltip:{callbacks:{label:function(ctx){ return " "+ctx.dataset.label+": R$ "+fmtNum(ctx.raw); }}} }, scales: baseScales() }; }\n' +
       'function varCell(v, txt){ if(v===null || v===undefined){ return \'<td class="num">—</td>\'; } var cls = v>0 ? "var-up" : (v<0 ? "var-down" : ""); var seta = v>0 ? "▲ " : (v<0 ? "▼ " : ""); return \'<td class="num \' + cls + \'">\' + seta + txt + \'</td>\'; }\n' +
       'function varPctCell(txt, invert){ var s = String(txt == null ? "" : txt); var v = parseFloat(s.replace("%","").replace("+","")); if(s === "—" || isNaN(v)){ return \'<td class="num">\' + (s || "—") + \'</td>\'; } var up = v > 0, down = v < 0; var cls = up ? (invert ? "var-down" : "var-up") : (down ? (invert ? "var-up" : "var-down") : ""); var seta = up ? "▲ " : (down ? "▼ " : ""); var sinal = up ? "+" : (down ? "−" : ""); return \'<td class="num \' + cls + \'">\' + seta + sinal + Math.abs(v).toFixed(1).replace(".", ",") + \'%</td>\'; }\n' +
@@ -5413,7 +5463,7 @@ window.addEventListener('error', function(e){
       '    currentCharts.donut = new Chart(document.getElementById("chDonut"), { type:"doughnut", plugins:[centerTextPlugin], data:{ labels:d.donutLabels, datasets:[{data:mvw.donutData,backgroundColor:d.donutColors,borderWidth:0,spacing:3,borderRadius:6,hoverOffset:8}] }, options:{responsive:true,maintainAspectRatio:false,cutout:"72%",plugins:{legend:{display:false},centerText:{title:"Total a pagar",value:"R$ "+fmtCompact(totTrib)},tooltip:{displayColors:true,callbacks:{title:function(items){ return items[0].label; },label:function(ctx){ var tot=ctx.dataset.data.reduce(function(a,b){ return a+(b||0); },0); var pc=tot>0?(ctx.raw/tot*100):0; return " R$ "+fmtNum(ctx.raw)+" ("+pc.toFixed(1).replace(".",",")+"%)"; }}}}} });\n' +
       '  }\n' +
       '  if(document.getElementById("chServico")){\n' +
-      '    currentCharts.servico = new Chart(document.getElementById("chServico"), { type:"bar", plugins:[barValueLabels], data:{ labels:mvw.servicoLabels, datasets:[{data:mvw.servicoData,backgroundColor:mvw.servicoColors.map(gradH),borderRadius:8,borderSkipped:false,maxBarThickness:16}] }, options:{indexAxis:"y",responsive:true,maintainAspectRatio:false,layout:{padding:{right:46}},plugins:{legend:{display:false},barValueLabels:{enabled:true},tooltip:{callbacks:{label:function(ctx){ return " R$ "+fmtNum(ctx.raw); }}}},scales:{x:{display:false,grace:"8%"},y:{border:{display:false},grid:{display:false}}}} });\n' +
+      '    currentCharts.servico = new Chart(document.getElementById("chServico"), { type:"bar", plugins:[barValueLabels], data:{ labels:mvw.servicoLabels, datasets:[{data:mvw.servicoData,backgroundColor:function(c){ return gradH(mvw.servicoColors[c.dataIndex] || "#8A93A6")(c); },borderRadius:8,borderSkipped:false,maxBarThickness:16}] }, options:{indexAxis:"y",responsive:true,maintainAspectRatio:false,layout:{padding:{right:46}},plugins:{legend:{display:false},barValueLabels:{enabled:true},tooltip:{callbacks:{label:function(ctx){ return " R$ "+fmtNum(ctx.raw); }}}},scales:{x:{display:false,grace:"8%"},y:{border:{display:false},grid:{display:false}}}} });\n' +
       '  }\n' +
       '  if(document.getElementById("chEmpresa")){\n' +
       '    var totEmp = mvw.empresaData.reduce(function(s,v){ return s+(v||0); }, 0);\n' +
@@ -5421,11 +5471,11 @@ window.addEventListener('error', function(e){
       '  }\n' +
       '  if(document.getElementById("chCarga")){\n' +
       '    var lastIdx = d.chartCarga.length - 1;\n' +
-      '    currentCharts.carga = new Chart(document.getElementById("chCarga"), { type:"line", data:{ labels:d.chartLabels, datasets:[{label:"Carga Tributária (%)",data:d.chartCarga,borderColor:"#8b5cf6",borderWidth:3,tension:0.4,fill:true,backgroundColor:function(c){ var ch=c.chart, a=ch.chartArea; if(!a) return "rgba(139,92,246,0.15)"; var g=ch.ctx.createLinearGradient(0,a.top,0,a.bottom); g.addColorStop(0,"rgba(139,92,246,0.35)"); g.addColorStop(1,"rgba(139,92,246,0.02)"); return g; },pointRadius:d.chartCarga.map(function(v,i){ return i===lastIdx ? 5 : 0; }),pointHoverRadius:6,pointBackgroundColor:"#ffffff",pointBorderColor:"#8b5cf6",pointBorderWidth:2}] }, options:{responsive:true,maintainAspectRatio:false,interaction:{mode:"index",intersect:false},plugins:{legend:{display:false},tooltip:{callbacks:{label:function(ctx){ return " Carga: "+ctx.raw.toFixed(2)+"%"; }}}},scales:{y:{beginAtZero:true,border:{display:false},grid:{color:"#eef1f6",borderDash:[4,4]},ticks:{callback:function(v){ return v.toFixed(0)+"%"; }}},x:{border:{display:false},grid:{display:false}}}} });\n' +
+      '    currentCharts.carga = new Chart(document.getElementById("chCarga"), { type:"line", data:{ labels:d.chartLabels, datasets:[{label:"Carga Tributária (%)",data:d.chartCarga,borderColor:"#002884",borderWidth:3,tension:0.4,fill:true,backgroundColor:function(c){ var ch=c.chart, a=ch.chartArea; if(!a) return "rgba(0,40,132,0.15)"; var g=ch.ctx.createLinearGradient(0,a.top,0,a.bottom); g.addColorStop(0,"rgba(0,40,132,0.35)"); g.addColorStop(1,"rgba(0,40,132,0.02)"); return g; },pointRadius:d.chartCarga.map(function(v,i){ return i===lastIdx ? 5 : 0; }),pointHoverRadius:6,pointBackgroundColor:"#ffffff",pointBorderColor:"#002884",pointBorderWidth:2}] }, options:{responsive:true,maintainAspectRatio:false,interaction:{mode:"index",intersect:false},plugins:{legend:{display:false},tooltip:{callbacks:{label:function(ctx){ return " Carga: "+ctx.raw.toFixed(2)+"%"; }}}},scales:{y:{beginAtZero:true,border:{display:false},grid:{color:"#E6E9F1",borderDash:[4,4]},ticks:{callback:function(v){ return v.toFixed(0)+"%"; }}},x:{border:{display:false},grid:{display:false}}}} });\n' +
       '  }\n' +
       '  if(document.getElementById("chDivergencia")){\n' +
-      '    var divCores = d.chartDivergencia.map(function(v){ return v>=0 ? "rgba(16,185,129,0.85)" : "rgba(239,68,68,0.85)"; });\n' +
-      '    var divCoresIss = d.chartDivergenciaIss.map(function(v){ return v>=0 ? "rgba(99,102,241,0.85)" : "rgba(249,115,22,0.85)"; });\n' +
+      '    var divCores = d.chartDivergencia.map(function(v){ return v>=0 ? "rgba(30,123,74,0.85)" : "rgba(192,57,43,0.85)"; });\n' +
+      '    var divCoresIss = d.chartDivergenciaIss.map(function(v){ return v>=0 ? "rgba(26,41,73,0.85)" : "rgba(232,104,30,0.85)"; });\n' +
       '    currentCharts.divergencia = new Chart(document.getElementById("chDivergencia"), { type:"bar", data:{ labels:d.chartLabels, datasets:[{label:"Diferença ICMS (Apurado - ERP)",data:d.chartDivergencia,backgroundColor:divCores,borderRadius:6,borderSkipped:false,maxBarThickness:22},{label:"Diferença ISS (Apurado - Pago)",data:d.chartDivergenciaIss,backgroundColor:divCoresIss,borderRadius:6,borderSkipped:false,maxBarThickness:22}] }, options:relOpts() });\n' +
       '  }\n' +
       '}\n' +
@@ -5478,7 +5528,7 @@ window.addEventListener('error', function(e){
       'selEmpresaRep.innerHTML = OPCOES_EMPRESA.map(function(e){ return \'<option value="\' + e.id + \'">\' + e.nome + \'</option>\'; }).join("");\n' +
       'selEmpresaRep.value = ' + JSON.stringify(initialKey) + ';\n' +
       'selEmpresaRep.addEventListener("change", function(){ renderReport(this.value); });\n' +
-      'if(typeof Chart !== "undefined"){ renderReport(' + JSON.stringify(initialKey) + '); } else { document.body.insertAdjacentHTML("afterbegin",\'<p style="color:#ef4444">Não foi possível inicializar a biblioteca de gráficos (Chart.js).</p>\'); }\n' +
+      'if(typeof Chart !== "undefined"){ renderReport(' + JSON.stringify(initialKey) + '); } else { document.body.insertAdjacentHTML("afterbegin",\'<p style="color:#C0392B">Não foi possível inicializar a biblioteca de gráficos (Chart.js).</p>\'); }\n' +
       '<\/script>';
 
     html += '</body></html>';
@@ -6225,7 +6275,7 @@ window.addEventListener('error', function(e){
         '<td class="num">' + fmtPct(s.csll) + '</td>' +
         '<td class="num">' + fmtPct(s.ibs) + '</td>' +
         '<td class="num">' + fmtPct(s.cbs) + '</td>' +
-        '<td>' + (sujeitoMaj ? '<span style="color:#059669;">Sim</span>' : '<span style="color:var(--muted);">Não</span>') + '</td>' +
+        '<td>' + (sujeitoMaj ? '<span style="color:#1E7B4A;">Sim</span>' : '<span style="color:var(--muted);">Não</span>') + '</td>' +
         '<td class="row-actions">' +
           '<button class="btn btn-sm" data-edit-svc="' + s.id + '" type="button">Editar</button>' +
           '<button class="btn btn-sm btn-danger" data-del-svc="' + s.id + '" type="button">Excluir</button>' +
@@ -7120,10 +7170,10 @@ window.addEventListener('error', function(e){
     }
     tbody.innerHTML = rows.map(function(l){
       var emp = empresaById(l.empresaId);
-      var cor = TRIB_COLORS[l.tributo] || '#94a3b8';
+      var cor = TRIB_COLORS[l.tributo] || '#8A93A6';
       var efeito = l.substituir
         ? '<span class="badge badge-info" style="cursor:default;">Substitui o automático</span>'
-        : '<span class="badge" style="cursor:default;background:#f1f5f9;color:#475569;">Soma ao automático</span>';
+        : '<span class="badge" style="cursor:default;background:#F4F5F9;color:#5D667A;">Soma ao automático</span>';
       return '<tr' + (state.editingMnId === l.id ? ' class="editing"' : '') + '>' +
         '<td>' + mnEsc(emp ? emp.nome : '—') + (emp && emp.regime ? '<div style="font-size:11px;color:var(--muted);">' + mnEsc(emp.regime) + '</div>' : '') + '</td>' +
         '<td>' + monthLabel(l.competencia) + '</td>' +
